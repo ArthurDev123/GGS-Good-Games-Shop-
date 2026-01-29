@@ -1,0 +1,136 @@
+﻿@model IEnumerable<GGS.Models.ReporteViewModel>
+
+@{
+    ViewData["Title"] = "Gestión de Reportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isAdmin = ViewBag.IsAdmin ?? false;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/reporte-admin.css" />
+}
+
+<div class="reporte-admin-container">
+    <div class="reporte-admin-header">
+        <h1 class="reporte-admin-title">Gestión de Reportes</h1>
+        <p class="reporte-admin-subtitle">Administración y seguimiento de reportes de usuarios</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="reporte-admin-table-container">
+            <table class="table-reporte-admin">
+                <thead>
+                    <tr>
+                        <th class="col-id">ID</th>
+                        <th class="col-usuario-reportado">Usuario Reportado</th>
+                        <th class="col-motivo">Motivo</th>
+                        <th class="col-fecha">Fecha</th>
+                        <th class="col-estado">Estado</th>
+                        <th class="col-reportante">Reportante</th>
+                        <th class="col-acciones">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="col-id">@item.Id</td>
+                            <td class="col-usuario-reportado">@item.UsuarioReportado</td>
+                            <td class="col-motivo" title="@item.Motivo">@item.Motivo</td>
+                            <td class="col-fecha">@item.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td class="col-estado">
+                                @if (isAdmin)
+                                {
+                                    <form asp-action="CambiarEstado" method="post" style="margin: 0;">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <select name="nuevoEstado" 
+                                                class="estado-select-admin @(item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? "sin-solucionar" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? "en-proceso" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? "resuelto" : "cerrado")"
+                                                onchange="this.form.submit()">
+                                            @if (item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar)
+                                            {
+                                                <option value="SinSolucionar" selected> Sin Solucionar</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="SinSolucionar"> Sin Solucionar</option>
+                                            }
+                                            @if (item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso)
+                                            {
+                                                <option value="EnProceso" selected> En Proceso</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="EnProceso"> En Proceso</option>
+                                            }
+                                            @if (item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto)
+                                            {
+                                                <option value="Resuelto" selected> Resuelto</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="Resuelto"> Resuelto</option>
+                                            }
+                                            @if (item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Cerrado)
+                                            {
+                                                <option value="Cerrado" selected> Cerrado</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="Cerrado"> Cerrado</option>
+                                            }
+                                        </select>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="estado-badge-admin @(item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? "sin-solucionar" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? "en-proceso" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? "resuelto" : "cerrado")">
+                                        @(item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? " Sin Solucionar" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? " En Proceso" : item.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? " Resuelto" : " Cerrado")
+                                    </span>
+                                }
+                            </td>
+                            <td class="col-reportante">@item.NombreUsuarioReportante</td>
+                            <td class="col-acciones">
+                                <div class="actions-container">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn-action btn-view">
+                                        <i class="bi bi-eye"></i> Ver
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="reporte-stats">
+            <div class="stat-card">
+                <div class="stat-number">@Model.Count()</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">@Model.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar)</div>
+                <div class="stat-label">Sin Solucionar</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">@Model.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso)</div>
+                <div class="stat-label">En Proceso</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">@Model.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto)</div>
+                <div class="stat-label">Resueltos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">@Model.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Cerrado)</div>
+                <div class="stat-label">Cerrados</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="no-reportes">
+            <i class="bi bi-inbox"></i>
+            <p>No hay reportes registrados en el sistema.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,118 @@
+﻿@model GGS.Models.VideojuegoViewModel
+
+@{
+    ViewData["Title"] = "Crear Videojuego";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/crear-videojuego.css" />
+}
+
+<main class="create-game-container">
+    <h1 class="create-game-title">Crear Videojuego</h1>
+
+    <div class="create-game-separator"></div>
+
+    <div class="create-game-form">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group-game">
+                <label asp-for="Name" class="control-label">Nombre del Videojuego</label>
+                <input asp-for="Name" class="form-control-game" placeholder="Ingresa el nombre del videojuego" />
+                <span asp-validation-for="Name" class="text-danger-game"></span>
+            </div>
+
+            <div class="form-group-game">
+                <label asp-for="Precio" class="control-label">Precio ($)</label>
+                <input asp-for="Precio" class="form-control-game" type="number" step="0.01" min="0.01" max="1000"
+                       placeholder="0.00" />
+                <span asp-validation-for="Precio" class="text-danger-game"></span>
+            </div>
+
+            <div class="form-group-game">
+                <label asp-for="CategoriaId" class="control-label">Categoría</label>
+                <select asp-for="CategoriaId" asp-items="Model.CategoriasDisponibles" class="form-control-game">
+                    <option value="">Selecciona una categoría</option>
+                </select>
+                <span asp-validation-for="CategoriaId" class="text-danger-game"></span>
+            </div>
+
+            <div class="form-group-game">
+                <label asp-for="ImagenArchivo" class="control-label">Imagen del Videojuego</label>
+                <div class="file-input-wrapper">
+                    <div class="file-input-custom">
+                        Seleccionar imagen
+                    </div>
+                    <input asp-for="ImagenArchivo" type="file" class="form-control-game" accept="image/*" />
+                </div>
+                <span asp-validation-for="ImagenArchivo" class="text-danger-game"></span>
+                <small class="form-text-help">Formatos aceptados: JPG, PNG, GIF (máx. 5MB)</small>
+
+                <!-- Preview de imagen -->
+                <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                    <img id="imagePreview" class="image-preview" alt="Vista previa de la imagen" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-game-primary">Crear Videojuego</button>
+                <a asp-controller="Usuario" asp-action="Perfil" class="btn-game-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Preview de imagen
+        document.getElementById('ImagenArchivo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const previewImage = document.getElementById('imagePreview');
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                }
+
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.style.display = 'none';
+                previewImage.src = '';
+            }
+        });
+
+        // Validación de precio
+        const precioInput = document.querySelector('input[name="Precio"]');
+        if (precioInput) {
+            precioInput.addEventListener('blur', function() {
+                const value = parseFloat(this.value);
+                if (value < 0.01) {
+                    this.value = '0.01';
+                } else if (value > 1000) {
+                    this.value = '1000.00';
+                }
+            });
+        }
+
+        // Animación de focus en inputs
+        const inputs = document.querySelectorAll('.form-control-game');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+}

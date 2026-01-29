@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Pago Exitoso";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header @(ViewBag.IsPaid == true ? "bg-success" : "bg-warning") text-white">
+                    <h3 class="mb-0">
+                        @if (ViewBag.IsPaid == true)
+                        {
+                            <i class="fas fa-check-circle"></i>
+                        }
+                        else
+                        {
+                            <i class="fas fa-exclamation-triangle"></i>
+                        }
+                        @ViewBag.Message
+                    </h3>
+                </div>
+
+                <div class="card-body text-center">
+                    @if (ViewBag.IsPaid == true)
+                    {
+                        <div class="alert alert-success">
+                            <h4><i class="fas fa-check"></i> ¡Pago Confirmado!</h4>
+                            <p>El pago ha sido procesado exitosamente a través de Stripe.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <h4><i class="fas fa-clock"></i> Pago Pendiente</h4>
+                            <p>El pago aún no ha sido confirmado por Stripe.</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(ViewBag.SessionId))
+                    {
+                        <div class="alert alert-light">
+                            <h6>Información Técnica:</h6>
+                            <p><strong>Session ID:</strong> <code>@ViewBag.SessionId</code></p>
+                            <p>
+                                <strong>Estado:</strong>
+                                <span class="badge @(ViewBag.IsPaid == true ? "bg-success" : "bg-warning")">
+                                    @(ViewBag.IsPaid == true ? "Pagado" : "Pendiente")
+                                </span>
+                            </p>
+                        </div>
+                    }
+
+                    <div class="mt-4">
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> Volver a Probar
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Ir al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

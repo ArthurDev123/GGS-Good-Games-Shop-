@@ -1,0 +1,228 @@
+﻿@{
+    ViewData["Title"] = "Inicio - GGS";
+    var videojuegosRecientes = (List<ApplicationCore.Domain.EN.Videojuego>)ViewBag.VideojuegosRecientes ?? new List<ApplicationCore.Domain.EN.Videojuego>();
+    var categorias = (List<ApplicationCore.Domain.EN.Categoria>)ViewBag.Categorias ?? new List<ApplicationCore.Domain.EN.Categoria>();
+    var videojuegosPorCategoria = (Dictionary<long, List<ApplicationCore.Domain.EN.Videojuego>>)ViewBag.VideojuegosPorCategoria ?? new Dictionary<long, List<ApplicationCore.Domain.EN.Videojuego>>();
+    var totalVideojuegosPorCategoria = (Dictionary<long, int>)ViewBag.TotalVideojuegosPorCategoria ?? new Dictionary<long, int>();
+    var totalPaginasPorCategoria = (Dictionary<long, int>)ViewBag.TotalPaginasPorCategoria ?? new Dictionary<long, int>();
+    var paginaActualPorCategoria = (Dictionary<long, int>)ViewBag.PaginaActualPorCategoria ?? new Dictionary<long, int>();
+    int pageRecientes = ViewBag.PageRecientes;
+    int totalPaginasRecientes = ViewBag.TotalPaginasRecientes;
+
+    decimal? minPrice = null;
+    decimal? maxPrice = null;
+    if (ViewBag.MinPrice != null) { minPrice = (decimal)ViewBag.MinPrice; }
+    if (ViewBag.MaxPrice != null) { maxPrice = (decimal)ViewBag.MaxPrice; }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" />
+}
+
+@section Scripts {
+    <script src="~/js/pagination.js"></script>
+}
+
+<main>
+    <section id="buscador" aria-label="Buscador de videojuegos">
+        <h2>Busca tu próximo videojuego</h2>
+        <section aria-label="Formulario de búsqueda rápida">
+            <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap; max-width:1000px; margin:0 auto;">
+                <!-- Botón para abrir página de búsqueda con parámetros -->
+                <a href="@Url.Action("Busqueda", "Videojuego")" class="btn-parametros-busqueda">
+                    Parámetros de búsqueda
+                </a>
+                <!-- Formulario de búsqueda -->
+                <form action="@Url.Action("Busqueda", "Videojuego")" method="get" style="display:flex; gap:1rem; flex:1; min-width:300px;">
+                    <input type="text" name="busqueda" placeholder="Ej: acción, RPG, aventura..." style="flex:1;">
+                    <button type="submit" class="icon-search btn" id="buscarHeader">Buscar</button>
+                </form>
+                
+            </div>
+        </section>
+    </section>
+
+    <section id="videojuegos-recientes" aria-label="Videojuegos recientes">
+        <h2>Videojuegos Recientes</h2>
+        
+        @if (videojuegosRecientes.Any())
+        {
+            <section class="grid-videojuegos-publico" aria-label="Lista de videojuegos recientes">
+                @foreach (var videojuego in videojuegosRecientes)
+                {
+                    <article class="videojuego-publico">
+                        <a href="@Url.Action("Details", "Videojuego", new { id = videojuego.Id })" class="enlace-videojuego">
+                            <section class="imagen-videojuego" aria-label="Imagen del videojuego">
+                                @if (videojuego.Imagen != null && videojuego.Imagen.Length > 0)
+                                {
+                                    var imagenBase64 = Convert.ToBase64String(videojuego.Imagen);
+                                    <img src="data:image/jpeg;base64,@imagenBase64" 
+                                         alt="@videojuego.Name"
+                                         loading="lazy">
+                                }
+                                else
+                                {
+                                    <img src="~/img/no-image.png" 
+                                         alt="Sin imagen"
+                                         loading="lazy">
+                                }
+                            </section>
+                            
+                            <section class="info-videojuego" aria-label="Información del videojuego">
+                                <h4>@videojuego.Name</h4>
+                                
+                                <section class="precio" aria-label="Precio del videojuego">
+                                    @videojuego.Precio.ToString("C")
+                                </section>
+                                
+                                <section class="categoria" aria-label="Categoría del videojuego">
+                                    <span class="icon-category" aria-label="Icono de categoría"></span>
+                                    @(videojuego.Categoria?.Nombre ?? "Sin categoría")
+                                </section>
+                                
+                                <section class="disponibilidad" aria-label="Estado de disponibilidad">
+                                    <span class="icon-check" aria-label="Icono de disponibilidad"></span>
+                                    Disponible ahora
+                                </section>
+                            </section>
+                        </a>
+                    </article>
+                }
+            </section>
+            
+            @* Paginación para Recientes *@
+            @if (totalPaginasRecientes > 1)
+            {
+                <nav class="pagination-container pagination-recientes" data-seccion="recientes" data-total-paginas="@totalPaginasRecientes" data-pagina-actual="@pageRecientes" aria-label="Paginación de videojuegos recientes">
+                    <ul class="pagination">
+                        @if (pageRecientes > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link pagination-link-recientes" href="@Url.Action("Index", "Home", new { pageRecientes = 1, minPrice = minPrice, maxPrice = maxPrice })#videojuegos-recientes" data-page="1" aria-label="Primera">
+                                    <span aria-hidden="true">&laquo;&laquo;</span>
+                                </a>
+                            </li>
+                        }
+                        
+                        @for (int i = 1; i <= totalPaginasRecientes; i++)
+                        {
+                            <li class="page-item @(i == pageRecientes ? "active" : "")">
+                                <a class="page-link pagination-link-recientes" href="@Url.Action("Index", "Home", new { pageRecientes = i, minPrice = minPrice, maxPrice = maxPrice })#videojuegos-recientes" data-page="@i">@i</a>
+                            </li>
+                        }
+                        
+                        @if (pageRecientes < totalPaginasRecientes)
+                        {
+                            <li class="page-item">
+                                <a class="page-link pagination-link-recientes" href="@Url.Action("Index", "Home", new { pageRecientes = totalPaginasRecientes, minPrice = minPrice, maxPrice = maxPrice })#videojuegos-recientes" data-page="@totalPaginasRecientes" aria-label="Última">
+                                    <span aria-hidden="true">&raquo;&raquo;</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+        else
+        {
+            <section class="sin-videojuegos" aria-label="Sin videojuegos">
+                <p>No hay videojuegos disponibles en este momento.</p>
+            </section>
+        }
+    </section>
+
+    @* Secciones de Videojuegos por Categoría (sin cambios respecto a filtrado global) *@
+    @foreach (var categoria in categorias)
+    {
+        if (videojuegosPorCategoria.ContainsKey(categoria.Id) && videojuegosPorCategoria[categoria.Id].Any())
+        {
+            int totalVideojuegos = totalVideojuegosPorCategoria.ContainsKey(categoria.Id) ? totalVideojuegosPorCategoria[categoria.Id] : 0;
+            int paginaActual = paginaActualPorCategoria.ContainsKey(categoria.Id) ? paginaActualPorCategoria[categoria.Id] : 1;
+            
+            <section id="categoria-@categoria.Id" class="categoria-seccion" data-categoria-id="@categoria.Id" aria-label="Videojuegos de @categoria.Nombre">
+                <div class="categoria-header">
+                    <h2>@categoria.Nombre</h2>
+                    <p class="categoria-descripcion">@categoria.Descripcion</p>
+                </div>
+                
+                <section class="grid-videojuegos-publico" aria-label="Lista de videojuegos de @categoria.Nombre">
+                    @foreach (var videojuego in videojuegosPorCategoria[categoria.Id])
+                    {
+                        <article class="videojuego-publico">
+                            <a href="@Url.Action("Details", "Videojuego", new { id = videojuego.Id })" class="enlace-videojuego">
+                                <section class="imagen-videojuego" aria-label="Imagen del videojuego">
+                                    @if (videojuego.Imagen != null && videojuego.Imagen.Length > 0)
+                                    {
+                                        var imagenBase64 = Convert.ToBase64String(videojuego.Imagen);
+                                        <img src="data:image/jpeg;base64,@imagenBase64" 
+                                             alt="@videojuego.Name"
+                                             loading="lazy">
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/no-image.png" 
+                                             alt="Sin imagen"
+                                             loading="lazy">
+                                    }
+                                </section>
+                                
+                                <section class="info-videojuego" aria-label="Información del videojuego">
+                                    <h4>@videojuego.Name</h4>
+                                    
+                                    <section class="precio" aria-label="Precio del videojuego">
+                                        @videojuego.Precio.ToString("C")
+                                    </section>
+                                    
+                                    <section class="categoria" aria-label="Categoría del videojuego">
+                                        <span class="icon-category" aria-label="Icono de categoría"></span>
+                                        @(videojuego.Categoria?.Nombre ?? "Sin categoría")
+                                    </section>
+                                    
+                                    <section class="disponibilidad" aria-label="Estado de disponibilidad">
+                                        <span class="icon-check" aria-label="Icono de disponibilidad"></span>
+                                        Disponible ahora
+                                    </section>
+                                </section>
+                            </a>
+                        </article>
+                    }
+                </section>
+                
+                @* Paginación de categoría *@
+                @if (totalPaginasPorCategoria.ContainsKey(categoria.Id) && totalPaginasPorCategoria[categoria.Id] > 1)
+                {
+                    int totalPaginas = totalPaginasPorCategoria[categoria.Id];
+                    
+                    <nav class="pagination-container pagination-categoria" data-categoria-id="@categoria.Id" data-total-paginas="@totalPaginas" data-pagina-actual="@paginaActual" aria-label="Paginación de @categoria.Nombre">
+                        <ul class="pagination">
+                            @if (paginaActual > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link pagination-link" href="#categoria-@categoria.Id" data-page="1" data-categoria="@categoria.Id" aria-label="Primera">
+                                        <span aria-hidden="true">&laquo;&laquo;</span>
+                                    </a>
+                                </li>
+                            }
+                            
+                            @for (int i = 1; i <= totalPaginas; i++)
+                            {
+                                <li class="page-item @(i == paginaActual ? "active" : "")">
+                                    <a class="page-link pagination-link" href="#categoria-@categoria.Id" data-page="@i" data-categoria="@categoria.Id">@i</a>
+                                </li>
+                            }
+                            
+                            @if (paginaActual < totalPaginas)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link pagination-link" href="#categoria-@categoria.Id" data-page="@totalPaginas" data-categoria="@categoria.Id" aria-label="Última">
+                                        <span aria-hidden="true">&raquo;&raquo;</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            </section>
+        }
+    }
+</main>

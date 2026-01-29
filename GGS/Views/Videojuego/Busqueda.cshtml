@@ -1,0 +1,177 @@
+@model IEnumerable<GGS.Models.VideojuegoViewModel>
+
+@{
+    ViewData["Title"] = "Búsqueda de videojuegos";
+    string busqueda = ViewBag.Busqueda as string ?? "";
+    decimal? minPrice = null;
+    decimal? maxPrice = null;
+    if (ViewBag.MinPrice != null) { minPrice = (decimal)ViewBag.MinPrice; }
+    if (ViewBag.MaxPrice != null) { maxPrice = (decimal)ViewBag.MaxPrice; }
+
+    var categorias = ViewBag.Categorias as List<ApplicationCore.Domain.EN.Categoria> ?? new List<ApplicationCore.Domain.EN.Categoria>();
+    long selectedCategoriaId = ViewBag.SelectedCategoriaId != null ? (long)ViewBag.SelectedCategoriaId : 0L;
+    string ordenar = ViewBag.Ordenar as string ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" />
+    <link rel="stylesheet" href="~/css/busqueda.css" />
+}
+
+<main class="busqueda-layout">
+    <!-- Header de búsqueda - Solo input y botón buscar -->
+    <section class="busqueda-header" aria-label="Búsqueda de videojuegos">
+        <h2>Busca tu próximo videojuego</h2>
+        <form id="searchForm" action="@Url.Action("Busqueda", "Videojuego")" method="get" class="search-form-main">
+            <input id="searchQuery" type="text" name="busqueda" placeholder="Ej: acción, RPG, aventura..." value="@busqueda" class="search-input" />
+            <button type="submit" class="btn-buscar">Buscar</button>
+            
+            <!-- Hidden inputs para mantener filtros -->
+            @if (selectedCategoriaId > 0)
+            {
+                <input type="hidden" name="categoriaId" value="@selectedCategoriaId" />
+            }
+            @if (minPrice.HasValue)
+            {
+                <input type="hidden" name="minPrice" value="@minPrice" />
+            }
+            @if (maxPrice.HasValue)
+            {
+                <input type="hidden" name="maxPrice" value="@maxPrice" />
+            }
+            @if (!string.IsNullOrEmpty(ordenar))
+            {
+                <input type="hidden" name="ordenar" value="@ordenar" />
+            }
+        </form>
+    </section>
+
+    <!-- Contenedor principal con sidebar y resultados -->
+    <div class="busqueda-container">
+        <!-- Sidebar izquierdo - Parámetros de búsqueda -->
+        <aside class="parametros-sidebar" aria-label="Parámetros de búsqueda">
+            <div class="parametros-header">
+                <h3>Parámetros de Búsqueda</h3>
+            </div>
+            
+            <div class="parametros-content">
+                <form action="@Url.Action("Busqueda", "Videojuego")" method="get">
+                    <!-- Mantener búsqueda actual -->
+                    @if (!string.IsNullOrEmpty(busqueda))
+                    {
+                        <input type="hidden" name="busqueda" value="@busqueda" />
+                    }
+
+                    <!-- Filtro de Categoría -->
+                    <div class="filter-group">
+                        <label for="categorySelect">Categoría</label>
+                        <select id="categorySelect" name="categoriaId" class="form-select">
+                            <option value="0" selected="@(selectedCategoriaId == 0)">Todos</option>
+                            @foreach (var cat in categorias)
+                            {
+                                <option value="@cat.Id" selected="@(selectedCategoriaId == cat.Id)">@cat.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Filtro de Precio -->
+                    <div class="filter-group">
+                        <label>Rango de Precio</label>
+                        <div class="price-range">
+                            <input id="priceMin" name="minPrice" class="form-control" type="number" step="0.01" min="0" placeholder="Mínimo" value="@(minPrice?.ToString() ?? "")" />
+                            <span class="price-separator">-</span>
+                            <input id="priceMax" name="maxPrice" class="form-control" type="number" step="0.01" min="0" placeholder="Máximo" value="@(maxPrice?.ToString() ?? "")" />
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-aplicar">Aplicar Filtros</button>
+                        <a href="@Url.Action("Busqueda", "Videojuego")" class="btn-limpiar">Limpiar Todo</a>
+                    </div>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Resultados de búsqueda -->
+        <section class="resultados-busqueda" aria-label="Resultados de búsqueda">
+            <!-- Header con título y ordenamiento -->
+            <div class="resultados-header">
+                <h2>@(string.IsNullOrEmpty(busqueda) ? "Todos los videojuegos" : $"Resultados para \"{busqueda}\"")</h2>
+                
+                <!-- Filtro de ordenamiento -->
+                <div class="ordenar-container">
+                    <label for="ordenarSelect">Ordenar por:</label>
+                    <select id="ordenarSelect" class="form-select-sm" onchange="aplicarOrdenamiento(this.value)">
+                        <option value="" selected="@(string.IsNullOrEmpty(ordenar))">Relevancia</option>
+                        <option value="mas-caro" selected="@(ordenar == "mas-caro")">Más caro</option>
+                        <option value="mas-barato" selected="@(ordenar == "mas-barato")">Más barato</option>
+                        <option value="reciente" selected="@(ordenar == "reciente")">Recientes</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid de videojuegos -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="grid-videojuegos-publico">
+                    @foreach (var videojuego in Model)
+                    {
+                        <article class="videojuego-publico">
+                            <a href="@Url.Action("Details", "Videojuego", new { id = videojuego.Id })" class="enlace-videojuego">
+                                <section class="imagen-videojuego" aria-label="Imagen del videojuego">
+                                    @if (!string.IsNullOrEmpty(videojuego.ImagenBase64))
+                                    {
+                                        <img src="data:image/jpeg;base64,@videojuego.ImagenBase64" alt="@videojuego.Name" loading="lazy">
+                                    }
+                                    else
+                                    {
+                                        <img src="~/img/no-image.png" alt="Sin imagen" loading="lazy">
+                                    }
+                                </section>
+
+                                <section class="info-videojuego" aria-label="Información del videojuego">
+                                    <h4>@videojuego.Name</h4>
+                                    
+                                    <section class="precio" aria-label="Precio del videojuego">
+                                        @videojuego.Precio.ToString("C")
+                                    </section>
+                                    
+                                    <section class="categoria" aria-label="Categoría del videojuego">
+                                        <span class="icon-category" aria-label="Icono de categoría"></span>
+                                        @videojuego.CategoriaNombre
+                                    </section>
+                                    
+                                    <section class="disponibilidad" aria-label="Estado de disponibilidad">
+                                        <span class="icon-check" aria-label="Icono de disponibilidad"></span>
+                                        Disponible ahora
+                                    </section>
+                                </section>
+                            </a>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="sin-videojuegos">
+                    <p>No se han encontrado videojuegos @(string.IsNullOrEmpty(busqueda) ? "" : $"que coincidan con \"{busqueda}\"")</p>
+                </div>
+            }
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function aplicarOrdenamiento(valor) {
+            const url = new URL(window.location.href);
+            if (valor) {
+                url.searchParams.set('ordenar', valor);
+            } else {
+                url.searchParams.delete('ordenar');
+            }
+            window.location.href = url.toString();
+        }
+    </script>
+}

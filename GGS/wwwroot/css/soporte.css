@@ -1,0 +1,807 @@
+﻿/* ===================================
+   Estilos para la Página de Crear Soporte
+   Compatible con la estética general del sitio
+   =================================== */
+
+/* Contenedor principal */
+.create-soporte-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Encabezado de la página */
+.create-soporte-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+    .create-soporte-header h1 {
+        color: #298da8;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .create-soporte-header .subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+/* Layout principal */
+.soporte-create-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 992px) {
+    .soporte-create-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formulario principal */
+.soporte-form-container {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.soporte-form-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .soporte-form-header h4 {
+        color: #298da8;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .soporte-form-header h4 i {
+            font-size: 1.3rem;
+        }
+
+/* Grupos de formulario */
+.soporte-form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .soporte-form-group label {
+        display: block;
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .soporte-form-group .form-control {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        background-color: rgba(19, 45, 70, 0.5);
+        border: 2px solid #132d46;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .soporte-form-group .form-control:focus {
+            outline: none;
+            border-color: #298da8;
+            background-color: rgba(19, 45, 70, 0.7);
+            box-shadow: 0 0 0 0.25rem rgba(41, 141, 168, 0.25);
+        }
+
+    .soporte-form-group textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .soporte-form-group .form-text {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    /* Select personalizado */
+    .soporte-form-group select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23298da8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 16px 12px;
+        padding-right: 2.5rem;
+    }
+
+/* Mensajes de validación */
+.text-danger {
+    color: #ff6b6b !important;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Botones del formulario */
+.soporte-form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(41, 141, 168, 0.3);
+}
+
+.btn-soporte-submit {
+    flex: 1;
+    padding: 0.875rem 2rem;
+    background: linear-gradient(90deg, #298da8 0%, #132d46 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+    .btn-soporte-submit:hover {
+        background: linear-gradient(90deg, #132d46 0%, #298da8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(41, 141, 168, 0.6);
+    }
+
+.btn-soporte-cancel {
+    padding: 0.875rem 2rem;
+    background: transparent;
+    color: #298da8;
+    border: 2px solid #298da8;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-align: center;
+}
+
+    .btn-soporte-cancel:hover {
+        background: #298da8;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+/* Panel lateral - Mis Solicitudes */
+.user-soportes-sidebar {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+    height: fit-content;
+}
+
+.sidebar-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .sidebar-header h5 {
+        color: #298da8;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+.soportes-count {
+    background: #298da8;
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Lista de soportes */
+.soportes-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+    .soportes-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .soportes-list::-webkit-scrollbar-track {
+        background: rgba(19, 45, 70, 0.5);
+        border-radius: 10px;
+    }
+
+    .soportes-list::-webkit-scrollbar-thumb {
+        background: #298da8;
+        border-radius: 10px;
+    }
+
+        .soportes-list::-webkit-scrollbar-thumb:hover {
+            background: #1a6d82;
+        }
+
+.soporte-item {
+    background: rgba(19, 45, 70, 0.3);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #298da8;
+    transition: all 0.3s ease;
+}
+
+    .soporte-item:hover {
+        background: rgba(19, 45, 70, 0.5);
+        transform: translateX(5px);
+    }
+
+.soporte-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.soporte-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.soporte-date {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.soporte-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.soporte-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.soporte-status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-sinsolucionar {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid #ffc107;
+}
+
+.status-solucionado {
+    background: rgba(25, 135, 84, 0.2);
+    color: #198754;
+    border: 1px solid #198754;
+}
+
+.soporte-link {
+    color: #298da8;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+    .soporte-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+/* Estado vacío */
+.soportes-empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+    .soportes-empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: rgba(41, 141, 168, 0.5);
+    }
+
+    .soportes-empty-state p {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+/* Estadísticas */
+.soporte-stats {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.stats-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .stats-header h5 {
+        color: #298da8;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 0.75rem;
+    background: rgba(19, 45, 70, 0.3);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .stat-item:hover {
+        background: rgba(19, 45, 70, 0.5);
+        transform: translateY(-2px);
+    }
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-sinsolucionar .stat-value {
+    color: #ffc107;
+}
+
+.stat-solucionados .stat-value {
+    color: #198754;
+}
+
+/* Información del sistema */
+.system-info {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.system-info-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: #298da8;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.system-info-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.system-info-content li {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+    .system-info-content li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #298da8;
+        font-weight: 700;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .create-soporte-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .soporte-form-container,
+    .user-soportes-sidebar,
+    .soporte-stats,
+    .system-info {
+        padding: 1.5rem;
+    }
+
+    .soporte-form-actions {
+        flex-direction: column;
+    }
+
+    .btn-soporte-submit,
+    .btn-soporte-cancel {
+        width: 100%;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .soporte-form-container,
+    .user-soportes-sidebar,
+    .soporte-stats,
+    .system-info {
+        padding: 1.25rem;
+    }
+
+    .soporte-item {
+        padding: 0.875rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .stat-item {
+        padding: 0.5rem;
+    }
+}
+
+/* Botones de acción (para Index y otras vistas) */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-view {
+    background: linear-gradient(90deg, #298da8 0%, #132d46 100%);
+    color: #ffffff;
+}
+
+    .btn-view:hover {
+        background: linear-gradient(90deg, #132d46 0%, #298da8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(41, 141, 168, 0.5);
+    }
+
+.btn-edit {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+    border: 2px solid #fbbf24;
+}
+
+    .btn-edit:hover {
+        background: #fbbf24;
+        color: #132d46;
+        transform: translateY(-2px);
+    }
+
+.btn-delete {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 2px solid #ef4444;
+}
+
+    .btn-delete:hover {
+        background: #ef4444;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+/* Badge de estado para usuarios */
+.estado-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    min-width: 120px;
+    transition: all 0.3s ease;
+}
+
+    .estado-badge:hover {
+        transform: scale(1.05);
+    }
+
+/* Colores específicos para cada estado */
+.estado-sinsolucionar {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 2px solid #ef4444;
+}
+
+.estado-enproceso {
+    background-color: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+    border: 2px solid #fbbf24;
+}
+
+.estado-resuelto {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    border: 2px solid #22c55e;
+}
+
+.estado-cerrado {
+    background-color: rgba(156, 163, 175, 0.2);
+    color: #9ca3af;
+    border: 2px solid #9ca3af;
+}
+
+/* Estilos para tabla (cuando se usa en Index) */
+.soporte-table-container {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+    overflow-x: auto;
+}
+
+.table-soporte {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #ffffff;
+}
+
+    .table-soporte thead {
+        background: linear-gradient(90deg, #298da8 0%, #132d46 100%);
+    }
+
+        .table-soporte thead th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #298da8;
+        }
+
+    .table-soporte tbody tr {
+        background: rgba(19, 45, 70, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .table-soporte tbody tr:hover {
+            background: rgba(41, 141, 168, 0.2);
+            transform: scale(1.01);
+        }
+
+    .table-soporte tbody td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(41, 141, 168, 0.2);
+    }
+
+.col-id {
+    width: 60px;
+    font-weight: 600;
+    color: #298da8;
+}
+
+.col-titulo {
+    width: 200px;
+    font-weight: 500;
+}
+
+.col-descripcion {
+    max-width: 300px;
+}
+
+    .col-descripcion .descripcion-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.4;
+    }
+
+.col-estado {
+    width: 180px;
+}
+
+.col-acciones {
+    width: 100px;
+    text-align: center;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    .create-soporte-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .soporte-create-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .user-soportes-sidebar {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+
+    .create-soporte-header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .create-soporte-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .create-soporte-header h1 {
+        font-size: 1.75rem;
+        letter-spacing: 1px;
+    }
+
+    .create-soporte-header .subtitle {
+        font-size: 1rem;
+    }
+
+    .soporte-form-container,
+    .user-soportes-sidebar {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .soporte-form-header h4,
+    .sidebar-header h5 {
+        font-size: 1.25rem;
+    }
+
+    .soporte-form-group .form-control {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .soporte-form-actions {
+        flex-direction: column;
+    }
+
+    .btn-soporte-submit,
+    .btn-soporte-cancel {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .soporte-item {
+        padding: 0.875rem;
+    }
+
+    .soporte-name {
+        font-size: 0.95rem;
+    }
+
+    .soporte-description {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .create-soporte-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .create-soporte-header .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .soporte-form-container,
+    .user-soportes-sidebar {
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .soporte-form-header h4,
+    .sidebar-header h5 {
+        font-size: 1.1rem;
+    }
+
+    .soporte-form-group .form-control {
+        padding: 0.625rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-soporte-submit,
+    .btn-soporte-cancel {
+        padding: 0.625rem;
+        font-size: 0.9rem;
+        border-radius: 40px;
+    }
+
+    .soporte-item {
+        padding: 0.75rem;
+    }
+
+    .soporte-date {
+        font-size: 0.75rem;
+    }
+
+    .soporte-status {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+    }
+}

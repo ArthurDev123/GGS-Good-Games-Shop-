@@ -1,0 +1,728 @@
+﻿
+/* ============================================
+   COMPRA EXITOSA - ESTILOS
+   Diseño moderno con la filosofía de la aplicación
+   ============================================ */
+/* ----- Variables de color ----- */
+:root {
+    --primary-color: #298da8;
+    --primary-dark: #1a6d85;
+    --primary-light: rgba(41, 141, 168, 0.1);
+    --success-color: #28a745;
+    --success-dark: #1e7e34;
+    --warning-color: #ffc107;
+    --warning-dark: #e0a800;
+    --background-dark: #1a1e29;
+    --background-darker: #132d46;
+    --text-light: rgba(255, 255, 255, 0.9);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(41, 141, 168, 0.2);
+}
+
+/* ----- Contenedor Principal ----- */
+.compra-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-darker) 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+}
+
+/* ----- Tarjeta Principal ----- */
+.compra-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ----- Header de confirmación ----- */
+.compra-header {
+    background: linear-gradient(135deg, var(--success-color) 0%, var(--success-dark) 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+    .compra-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+        background-size: 30px 30px;
+        animation: moveBackground 20s linear infinite;
+    }
+
+@keyframes moveBackground {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-30px, -30px) rotate(360deg);
+    }
+}
+
+.compra-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: bounce 1s ease infinite alternate;
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+.compra-title {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.compra-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+/* ----- Cuerpo de la tarjeta ----- */
+.compra-body {
+    padding: 3rem;
+}
+
+/* ----- Mensaje de estado ----- */
+.compra-status {
+    margin-bottom: 3rem;
+}
+
+.status-card {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.15) 0%, rgba(40, 167, 69, 0.05) 100%);
+    border: 2px solid rgba(40, 167, 69, 0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+}
+
+    .status-card.warning {
+        background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.05) 100%);
+        border-color: rgba(255, 193, 7, 0.3);
+    }
+
+.status-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--success-color);
+}
+
+.status-card.warning .status-icon {
+    color: var(--warning-color);
+}
+
+.status-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.status-text {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* ----- Resumen de compra ----- */
+.compra-resumen {
+    margin-bottom: 3rem;
+}
+
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.resumen-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+    .resumen-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(41, 141, 168, 0.2);
+        border-color: var(--primary-color);
+    }
+
+.resumen-header {
+    background: linear-gradient(135deg, rgba(41, 141, 168, 0.2) 0%, rgba(41, 141, 168, 0.1) 100%);
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+    .resumen-header h5 {
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.resumen-content {
+    padding: 1.5rem;
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+    .resumen-item:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+.resumen-label {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.resumen-value {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.resumen-reference {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(41, 141, 168, 0.1);
+}
+
+    .resumen-reference:hover {
+        background: rgba(41, 141, 168, 0.2);
+        color: white;
+    }
+
+/* ----- Soporte ----- */
+.soporte-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+}
+
+    .soporte-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+        background: rgba(41, 141, 168, 0.05);
+        border-radius: 8px;
+        border-left: 3px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+
+        .soporte-list li:hover {
+            background: rgba(41, 141, 168, 0.1);
+            transform: translateX(5px);
+        }
+
+    .soporte-list i {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        min-width: 20px;
+    }
+
+    .soporte-list small {
+        color: var(--text-light);
+    }
+
+/* ----- Próximos pasos ----- */
+.proximos-pasos {
+    margin-bottom: 3rem;
+}
+
+.pasos-title {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.pasos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.paso-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .paso-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(41, 141, 168, 0.25);
+        border-color: var(--primary-color);
+        background: rgba(41, 141, 168, 0.1);
+    }
+
+.paso-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.paso-card:nth-child(1) .paso-icon {
+    color: #298da8;
+}
+
+.paso-card:nth-child(2) .paso-icon {
+    color: #28a745;
+}
+
+.paso-card:nth-child(3) .paso-icon {
+    color: #17a2b8;
+}
+
+.paso-card:hover .paso-icon {
+    transform: scale(1.2);
+}
+
+.paso-title {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.paso-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ----- Botones de acción ----- */
+.compra-actions {
+    margin-bottom: 3rem;
+}
+
+.actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-compra {
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-width: 200px;
+    text-align: center;
+}
+
+.btn-compra-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(41, 141, 168, 0.3);
+}
+
+    .btn-compra-primary:hover {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, #132d46 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(41, 141, 168, 0.5);
+        color: white;
+    }
+
+.btn-compra-outline {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 4px 15px rgba(41, 141, 168, 0.1);
+}
+
+    .btn-compra-outline:hover {
+        background: rgba(41, 141, 168, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(41, 141, 168, 0.3);
+        color: white;
+    }
+
+.btn-compra-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, var(--success-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+    .btn-compra-success:hover {
+        background: linear-gradient(135deg, var(--success-dark) 0%, #1c5834 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(40, 167, 69, 0.5);
+        color: white;
+    }
+
+/* ----- Información adicional ----- */
+.compra-info {
+    padding-top: 3rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.info-item h6 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.info-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .info-item a:hover {
+        color: white;
+        text-decoration: underline;
+    }
+
+/* ----- Feedback ----- */
+.compra-feedback {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.feedback-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.feedback-link {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .feedback-link:hover {
+        color: #ffed4e;
+        text-decoration: underline;
+    }
+
+/* ----- Animaciones ----- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.compra-header {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.compra-body {
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.resumen-card, .paso-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ----- Responsive Design ----- */
+@media (max-width: 992px) {
+    .compra-container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .compra-body {
+        padding: 2rem;
+    }
+
+    .compra-title {
+        font-size: 2rem;
+    }
+
+    .pasos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .compra-container {
+        padding: 1rem;
+        margin: 0.5rem;
+        border-radius: 15px;
+    }
+
+    .compra-header {
+        padding: 2rem 1rem;
+    }
+
+    .compra-title {
+        font-size: 1.7rem;
+    }
+
+    .compra-subtitle {
+        font-size: 1rem;
+    }
+
+    .compra-body {
+        padding: 1.5rem;
+    }
+
+    .resumen-grid,
+    .pasos-grid,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-compra {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .paso-card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .compra-title {
+        font-size: 1.5rem;
+    }
+
+    .compra-icon {
+        font-size: 3rem;
+    }
+
+    .status-title {
+        font-size: 1.3rem;
+    }
+
+    .pasos-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* ----- Estilos de impresión ----- */
+@media print {
+    .compra-container {
+        box-shadow: none;
+        border: none;
+        background: white;
+        color: black;
+    }
+
+    .compra-card,
+    .resumen-card,
+    .paso-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        background: white;
+        color: black;
+    }
+
+    .compra-header {
+        background: #f8f9fa !important;
+        color: black !important;
+    }
+
+    .compra-title,
+    .status-title,
+    .paso-title,
+    h5, h6 {
+        color: black !important;
+    }
+
+    .btn-compra,
+    .compra-feedback {
+        display: none !important;
+    }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    .compra-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .compra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-header {
+        padding: 2rem 1.5rem;
+    }
+
+    .compra-title {
+        font-size: 2rem;
+    }
+
+    .status-title {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .compra-container {
+        padding: 1rem;
+        margin: 0.5rem;
+        border-radius: 15px;
+    }
+
+    .compra-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .compra-title {
+        font-size: 1.75rem;
+    }
+
+    .status-icon {
+        font-size: 3rem;
+        width: 80px;
+        height: 80px;
+    }
+
+    .paso-card {
+        padding: 1rem;
+    }
+
+    .paso-title {
+        font-size: 1.1rem;
+    }
+
+    .btn-compra {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .compra-footer-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .compra-footer-actions .btn-compra {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .compra-container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .compra-title {
+        font-size: 1.5rem;
+    }
+
+    .status-title {
+        font-size: 1.1rem;
+    }
+
+    .status-icon {
+        font-size: 2.5rem;
+        width: 70px;
+        height: 70px;
+    }
+
+    .paso-number {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .paso-title {
+        font-size: 1rem;
+    }
+
+    .btn-compra {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}
+

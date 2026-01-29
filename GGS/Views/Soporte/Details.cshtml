@@ -1,0 +1,145 @@
+﻿@model GGS.Models.SoporteViewModel
+
+@{
+    ViewData["Title"] = "Detalles del Soporte";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isAdmin = ViewBag.IsAdmin ?? false;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/soporte-details.css" />
+}
+
+<div class="details-soporte-container">
+    <div class="details-soporte-header">
+        <h2><i class="bi bi-info-circle"></i> Detalles de la Solicitud de Soporte</h2>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="details-content">
+        <div class="details-card">
+            <div class="card-header">
+                <h3><i class="bi bi-ticket-detailed"></i> Información General</h3>
+            </div>
+            <div class="card-body">
+                <div class="detail-row">
+                    <div class="detail-label">
+                        <i class="bi bi-hash"></i> ID de Solicitud
+                    </div>
+                    <div class="detail-value">
+                        <span class="id-badge">#@Model.Id</span>
+                    </div>
+                </div>
+
+                @if (isAdmin && !string.IsNullOrEmpty(Model.UsuarioNombre))
+                {
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="bi bi-person"></i> Usuario
+                        </div>
+                        <div class="detail-value">
+                            <span class="user-badge">@Model.UsuarioNombre</span>
+                        </div>
+                    </div>
+                }
+
+                <div class="detail-row">
+                    <div class="detail-label">
+                        <i class="bi bi-bookmark"></i> Título
+                    </div>
+                    <div class="detail-value">
+                        <strong>@Model.Nombre</strong>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">
+                        <i class="bi bi-file-text"></i> Descripción
+                    </div>
+                    <div class="detail-value description-box">
+                        @Model.Descripcion
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">
+                        <i class="bi bi-flag"></i> Estado Actual
+                    </div>
+                    <div class="detail-value">
+                        @if (isAdmin)
+                        {
+                            <form asp-action="CambiarEstado" method="post" class="estado-change-form">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <input type="hidden" name="returnUrl" value="@Url.Action("Details", "Soporte", new { id = Model.Id })" />
+                                <div class="estado-selector">
+                                    <select name="nuevoEstado" class="estado-select-details estado-@Model.Estado.ToLower()" id="estadoSelect">
+                                        <option value="SinSolucionar" selected="@(Model.Estado == "SinSolucionar")">🔴 Sin Solucionar</option>
+                                        <option value="EnProceso" selected="@(Model.Estado == "EnProceso")">🟡 En Proceso</option>
+                                        <option value="Resuelto" selected="@(Model.Estado == "Resuelto")">🟢 Resuelto</option>
+                                        <option value="Cerrado" selected="@(Model.Estado == "Cerrado")">⚫ Cerrado</option>
+                                    </select>
+                                    <button type="submit" class="btn-update-estado">
+                                        <i class="bi bi-arrow-repeat"></i> Actualizar Estado
+                                    </button>
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="estado-badge-large estado-@Model.Estado.ToLower()">
+                                @switch(Model.Estado)
+                                {
+                                    case "SinSolucionar":
+                                        <text>🔴 Sin Solucionar</text>
+                                        break;
+                                    case "EnProceso":
+                                        <text>🟡 En Proceso</text>
+                                        break;
+                                    case "Resuelto":
+                                        <text>🟢 Resuelto</text>
+                                        break;
+                                    case "Cerrado":
+                                        <text>⚫ Cerrado</text>
+                                        break;
+                                    default:
+                                        @Model.Estado
+                                        break;
+                                }
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-actions">
+        @if (!isAdmin)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-action-details btn-edit-details">
+                <i class="bi bi-pencil-square"></i> Editar Solicitud
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn-action-details btn-delete-details">
+                <i class="bi bi-trash3"></i> Eliminar Solicitud
+            </a>
+        }
+        <a asp-action="Index" class="btn-action-details btn-back-details">
+            <i class="bi bi-arrow-left-circle"></i> Volver a la Lista
+        </a>
+    </div>
+</div>

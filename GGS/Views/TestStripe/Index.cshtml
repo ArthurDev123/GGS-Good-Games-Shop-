@@ -1,0 +1,80 @@
+﻿@{
+    ViewData["Title"] = "Prueba Stripe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">🔧 Prueba Simple de Stripe</h3>
+                </div>
+                
+                <div class="card-body">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["Error"]
+                        </div>
+                    }
+                    
+                    <div class="alert alert-info">
+                        <h5>📋 Instrucciones:</h5>
+                        <ol>
+                            <li>Haz clic en "Probar Stripe"</li>
+                            <li>Serás redirigido a Stripe Checkout</li>
+                            <li>Usa tarjeta de prueba: <strong>4242 4242 4242 4242</strong></li>
+                            <li>Cualquier fecha futura (MM/AA)</li>
+                            <li>CVC: cualquier 3 dígitos (ej: 123)</li>
+                            <li>Completa el pago o cancela</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <form method="post" asp-action="CreateCheckout">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-bolt"></i> Probar Stripe (1€)
+                            </button>
+                        </form>
+                        
+                        <p class="text-muted mt-3">
+                            <small>Esta prueba crea un pago de 1€ usando Stripe Checkout</small>
+                        </p>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <h5>💳 Tarjetas de Prueba de Stripe:</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Tipo</th>
+                                    <th>Resultado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>4242 4242 4242 4242</code></td>
+                                    <td>Visa</td>
+                                    <td>Pago exitoso</td>
+                                </tr>
+                                <tr>
+                                    <td><code>4000 0000 0000 9995</code></td>
+                                    <td>Visa</td>
+                                    <td>Pago fallido</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5555 5555 5555 4444</code></td>
+                                    <td>Mastercard</td>
+                                    <td>Pago exitoso</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

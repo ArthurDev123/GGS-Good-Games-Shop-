@@ -1,0 +1,222 @@
+﻿@model GGS.Models.ReporteViewModel
+
+@{
+    ViewData["Title"] = "Crear Reporte";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Obtener reportes del usuario desde ViewBag (si existen)
+    var reportesUsuario = ViewBag.ReportesUsuario as IList<ReporteViewModel> ?? new List<ReporteViewModel>();
+
+    // Calcular estadísticas
+    var pendientes = reportesUsuario.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar);
+    var enProceso = reportesUsuario.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso);
+    var resueltos = reportesUsuario.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto);
+    var cerrados = reportesUsuario.Count(r => r.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Cerrado);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/reportes.css" />
+}
+
+<div class="create-report-container">
+    <div class="create-report-header">
+        <h1>Reportar Usuario</h1>
+        <p class="subtitle">Complete el formulario para reportar a un usuario por comportamiento inapropiado</p>
+    </div>
+
+    <div class="report-create-layout">
+        <!-- Formulario principal -->
+        <div class="report-form-container">
+            <div class="report-form-header">
+                <h4><i class="bi bi-flag-fill"></i> Nuevo Reporte</h4>
+            </div>
+
+            <form asp-action="Create" id="reporteForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="report-form-group">
+                    <label asp-for="UsuarioReportado">Usuario a Reportar</label>
+                    <input asp-for="UsuarioReportado" class="form-control" placeholder="Ingrese el nombre de usuario" />
+                    <span asp-validation-for="UsuarioReportado" class="text-danger"></span>
+                    <small class="form-text">Ingrese el nombre exacto del usuario que desea reportar.</small>
+                </div>
+
+                <div class="report-form-group">
+                    <label asp-for="Motivo">Motivo del Reporte</label>
+                    <textarea asp-for="Motivo" class="form-control" rows="4" placeholder="Describa el motivo del reporte en detalle..."></textarea>
+                    <span asp-validation-for="Motivo" class="text-danger"></span>
+                    <small class="form-text">Máximo 500 caracteres. Sea específico y proporcione detalles relevantes.</small>
+                </div>
+
+                <!-- Campos ocultos -->
+                <input type="hidden" asp-for="Fecha" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                <input type="hidden" asp-for="Estado" value="@ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar" />
+                <input type="hidden" asp-for="UsuarioId" value="@ViewBag.CurrentUserId" />
+                <input type="hidden" asp-for="NombreUsuarioReportante" value="@ViewBag.CurrentUserName" />
+
+                <div class="report-form-actions">
+                    <a asp-action="Index"asp-controller="Home" class="btn-report-cancel">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn-report-submit">
+                        <i class="bi bi-send-fill"></i> Enviar Reporte
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Panel lateral -->
+        <div class="sidebar-column">
+            <div class="user-reports-sidebar">
+                <div class="sidebar-header">
+                    <h5>
+                        <i class="bi bi-list-check"></i> Mis Reportes
+                        <span class="reports-count">@reportesUsuario.Count</span>
+                    </h5>
+                </div>
+
+                <div class="reports-list">
+                    @if (reportesUsuario.Any())
+                    {
+                        foreach (var reporte in reportesUsuario.OrderByDescending(r => r.Fecha).Take(5))
+                        {
+                            <div class="report-item">
+                                <div class="report-item-header">
+                                    <h6 class="report-user">@reporte.UsuarioReportado</h6>
+                                    <span class="report-date">@reporte.Fecha.ToString("dd/MM/yy")</span>
+                                </div>
+                                <p class="report-motive">@reporte.Motivo</p>
+                                <div class="report-footer">
+                                    <span class="report-status @(reporte.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? "status-pendiente" :
+                                                        reporte.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? "status-enproceso" :
+                                                        reporte.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? "status-solucionado" :
+                                                        "status-cerrado")">
+                                        @reporte.Estado
+                                    </span>
+                                 
+                                </div>
+                            </div>
+                        }
+
+                        @if (reportesUsuario.Count > 5)
+                        {
+                            <div class="text-center mt-3">
+                                <a asp-action="Index" class="btn-report-cancel" style="display: inline-block; padding: 0.5rem 1rem;">
+                                    Ver todos (@reportesUsuario.Count)
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="reports-empty-state">
+                            <i class="bi bi-inbox"></i>
+                            <p>No has realizado ningún reporte aún.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="report-stats">
+                <div class="stats-header">
+                    <h5><i class="bi bi-bar-chart"></i> Estadísticas</h5>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item stat-pendientes">
+                        <span class="stat-value">@pendientes</span>
+                        <span class="stat-label">Sin Solucionar</span>
+                    </div>
+                    <div class="stat-item stat-enproceso">
+                        <span class="stat-value">@enProceso</span>
+                        <span class="stat-label">En Proceso</span>
+                    </div>
+                    <div class="stat-item stat-solucionados">
+                        <span class="stat-value">@resueltos</span>
+                        <span class="stat-label">Resueltos</span>
+                    </div>
+                    <div class="stat-item stat-cerrados">
+                        <span class="stat-value">@cerrados</span>
+                        <span class="stat-label">Cerrados</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del sistema -->
+            <div class="system-info">
+                <div class="system-info-header">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Información importante</span>
+                </div>
+                <div class="system-info-content">
+                    <ul>
+                        <li>La fecha y hora se establecen automáticamente</li>
+                        <li>Todos los reportes comienzan como "Pendiente"</li>
+                        <li>Los moderadores revisarán tu reporte</li>
+                        <li>Proporciona información clara y veraz</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('reporteForm');
+            const motivoTextarea = document.getElementById('Motivo');
+
+            if (motivoTextarea) {
+                // Contador de caracteres
+                const charCount = document.createElement('div');
+                charCount.className = 'form-text text-end mt-1';
+                charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+                charCount.style.fontSize = '0.85rem';
+                motivoTextarea.parentNode.insertBefore(charCount, motivoTextarea.nextSibling);
+
+                function updateCharCount() {
+                    const current = motivoTextarea.value.length;
+                    const max = 500;
+                    charCount.textContent = `${current}/${max} caracteres`;
+
+                    if (current > max * 0.9) {
+                        charCount.style.color = '#ffc107';
+                    } else {
+                        charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+                    }
+                }
+
+                motivoTextarea.addEventListener('input', updateCharCount);
+                updateCharCount(); // Inicializar
+            }
+
+            form.addEventListener('submit', function (e) {
+                const motivo = document.getElementById('Motivo').value;
+                const usuarioReportado = document.getElementById('UsuarioReportado').value;
+
+                if (!usuarioReportado || usuarioReportado.trim() === '') {
+                    e.preventDefault();
+                    alert('Debe ingresar un usuario a reportar.');
+                    return;
+                }
+
+                if (motivo.length > 500) {
+                    e.preventDefault();
+                    alert('El motivo no puede tener más de 500 caracteres.');
+                    return;
+                }
+
+                if (motivo.trim() === '') {
+                    e.preventDefault();
+                    alert('Debe proporcionar un motivo para el reporte.');
+                    return;
+                }
+            });
+        });
+    </script>
+}

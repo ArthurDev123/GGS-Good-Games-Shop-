@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Compra Cancelada";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/compra-cancelada.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+}
+
+<div class="compra-container">
+    <!-- Tarjeta principal de cancelación -->
+    <div class="compra-card">
+        <!-- Header con cancelación -->
+        <div class="compra-header">
+            <div class="compra-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <h1 class="compra-title">Compra Cancelada</h1>
+            <p class="compra-subtitle">Has cancelado el proceso de pago</p>
+        </div>
+
+        <!-- Cuerpo de la tarjeta -->
+        <div class="compra-body">
+
+            <!-- Resumen de la compra -->
+            <div class="compra-resumen">
+                <div class="resumen-grid">
+                    <!-- Resumen del pedido -->
+                    <div class="resumen-card">
+                        <div class="resumen-header">
+                            <h5><i class="fas fa-info-circle"></i> Información</h5>
+                        </div>
+                        <div class="resumen-content">
+                            <div class="resumen-item">
+                                <span class="resumen-label">Número de pedido:</span>
+                                <span class="resumen-value">#@ViewBag.PedidoId</span>
+                            </div>
+                            <div class="resumen-item">
+                                <span class="resumen-label">Estado:</span>
+                                <span class="resumen-value">Cancelado</span>
+                            </div>
+                            <div class="resumen-item">
+                                <span class="resumen-label">Fecha:</span>
+                                <span class="resumen-value">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensaje informativo -->
+                <div class="mensaje-info">
+                    <div class="info-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="info-text">
+                        <p><strong>No te preocupes</strong></p>
+                        <p>No se ha realizado ningún cargo a tu cuenta. Puedes intentar completar tu compra nuevamente cuando estés listo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos pasos -->
+            <div class="proximos-pasos">
+                <h3 class="pasos-title">
+                    <i class="fas fa-map-signs"></i> ¿Qué puedes hacer ahora?
+                </h3>
+                <div class="pasos-grid">
+
+                    <div class="paso-card" onclick="window.location.href='@Url.Action("Busqueda","Videojuego")'">
+                        <div class="paso-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h4 class="paso-title">Explorar Catálogo</h4>
+                        <p class="paso-text">Descubre más videojuegos increíbles.</p>
+                    </div>
+
+                    <div class="paso-card" onclick="window.location.href='@Url.Action("Index","Home")'">
+                        <div class="paso-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4 class="paso-title">Volver al Inicio</h4>
+                        <p class="paso-text">Regresa a la página principal.</p>
+                    </div>
+
+                    <div class="paso-card" onclick="window.location.href='@Url.Action("Perfil","Usuario")'">
+                        <div class="paso-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 class="paso-title">Mi Perfil</h4>
+                        <p class="paso-text">Revisa tus videojuegos y logros.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Agregar animación de entrada
+        document.addEventListener('DOMContentLoaded', function () {
+            const card = document.querySelector('.compra-card');
+            setTimeout(() => {
+                card.classList.add('show');
+            }, 100);
+        });
+    </script>
+}

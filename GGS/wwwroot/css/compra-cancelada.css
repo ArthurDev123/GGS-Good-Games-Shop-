@@ -1,0 +1,443 @@
+/* ===================================
+   Estilos para la página de Compra Cancelada
+   Compatible con Bootstrap 5
+   ==================================== */
+
+/* Reset y estilos generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1e29 0%, #132d46 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor principal */
+.compra-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tarjeta principal */
+.compra-card {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.98) 0%, rgba(19, 45, 70, 0.98) 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 87, 51, 0.2);
+    border: 2px solid rgba(255, 87, 51, 0.3);
+    overflow: hidden;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.compra-card.show {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Header de la tarjeta */
+.compra-header {
+    background: linear-gradient(135deg, rgba(255, 87, 51, 0.15) 0%, rgba(200, 50, 30, 0.15) 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid rgba(255, 87, 51, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.compra-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 87, 51, 0.1) 0%, transparent 70%);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.compra-icon {
+    font-size: 5rem;
+    color: #ff5733;
+    margin-bottom: 1.5rem;
+    animation: iconPulse 2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.compra-icon i {
+    text-shadow: 0 0 30px rgba(255, 87, 51, 0.6),
+                 0 0 60px rgba(255, 87, 51, 0.3);
+    filter: drop-shadow(0 4px 20px rgba(255, 87, 51, 0.5));
+}
+
+.compra-title {
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.compra-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    position: relative;
+    z-index: 1;
+}
+
+/* Cuerpo de la tarjeta */
+.compra-body {
+    padding: 2.5rem 2rem;
+}
+
+/* Resumen de la compra */
+.compra-resumen {
+    margin-bottom: 2.5rem;
+}
+
+.resumen-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.resumen-card {
+    background: rgba(19, 45, 70, 0.5);
+    border-radius: 15px;
+    border: 2px solid rgba(255, 87, 51, 0.2);
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.resumen-card:hover {
+    border-color: rgba(255, 87, 51, 0.4);
+    box-shadow: 0 12px 35px rgba(255, 87, 51, 0.2);
+    transform: translateY(-3px);
+}
+
+.resumen-header {
+    background: linear-gradient(90deg, rgba(255, 87, 51, 0.2) 0%, rgba(200, 50, 30, 0.2) 100%);
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid rgba(255, 87, 51, 0.2);
+}
+
+.resumen-header h5 {
+    color: #ff5733;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resumen-header i {
+    margin-right: 0.5rem;
+}
+
+.resumen-content {
+    padding: 1.5rem;
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resumen-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.resumen-value {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Mensaje informativo */
+.mensaje-info {
+    display: flex;
+    gap: 1.5rem;
+    background: rgba(255, 193, 7, 0.1);
+    border: 2px solid rgba(255, 193, 7, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    color: #ffc107;
+    flex-shrink: 0;
+}
+
+.info-text {
+    flex: 1;
+}
+
+.info-text p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.info-text p:last-child {
+    margin-bottom: 0;
+}
+
+.info-text strong {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+/* Próximos pasos */
+.proximos-pasos {
+    margin-top: 2.5rem;
+}
+
+.pasos-title {
+    color: #ff5733;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pasos-title i {
+    margin-right: 0.5rem;
+    color: #ff5733;
+}
+
+.pasos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.paso-card {
+    background: rgba(19, 45, 70, 0.5);
+    border: 2px solid rgba(255, 87, 51, 0.2);
+    border-radius: 15px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.paso-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 87, 51, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.paso-card:hover::before {
+    left: 100%;
+}
+
+.paso-card:hover {
+    border-color: #ff5733;
+    background: rgba(255, 87, 51, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 87, 51, 0.3);
+}
+
+.paso-icon {
+    font-size: 2.5rem;
+    color: #ff5733;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.paso-card:hover .paso-icon {
+    transform: scale(1.2) rotate(5deg);
+    color: #ff7759;
+}
+
+.paso-title {
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.paso-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Footer de la tarjeta */
+.compra-footer {
+    background: linear-gradient(135deg, rgba(255, 87, 51, 0.1) 0%, rgba(200, 50, 30, 0.1) 100%);
+    padding: 2rem;
+    text-align: center;
+    border-top: 2px solid rgba(255, 87, 51, 0.2);
+}
+
+.btn-volver {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: linear-gradient(90deg, #ff5733 0%, #c8321e 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 87, 51, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-volver:hover {
+    background: linear-gradient(90deg, #c8321e 0%, #ff5733 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 87, 51, 0.5);
+    color: #ffffff;
+}
+
+.btn-volver i {
+    margin-right: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .compra-container {
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .compra-header {
+        padding: 2rem 1.5rem;
+    }
+
+    .compra-icon {
+        font-size: 4rem;
+    }
+
+    .compra-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .pasos-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .compra-footer {
+        padding: 1.5rem;
+    }
+
+    .btn-volver {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    .mensaje-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .info-icon {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .compra-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .compra-icon {
+        font-size: 3.5rem;
+    }
+
+    .compra-title {
+        font-size: 1.8rem;
+    }
+
+    .compra-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .compra-body {
+        padding: 1.5rem 1rem;
+    }
+
+    .resumen-header,
+    .resumen-content {
+        padding: 1rem;
+    }
+
+    .paso-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .paso-icon {
+        font-size: 2rem;
+    }
+}

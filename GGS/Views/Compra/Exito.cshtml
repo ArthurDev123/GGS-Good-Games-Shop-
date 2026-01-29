@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "Compra Exitosa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/compra-exitosa.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+}
+
+<div class="compra-container">
+    <!-- Tarjeta principal de confirmación -->
+    <div class="compra-card">
+        <!-- Header con confirmación -->
+        <div class="compra-header">
+            <div class="compra-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1 class="compra-title">¡Compra Exitosa!</h1>
+            <p class="compra-subtitle">Tu pago ha sido procesado correctamente</p>
+        </div>
+
+        <!-- Cuerpo de la tarjeta -->
+        <div class="compra-body">
+
+            <!-- Resumen de la compra -->
+            <div class="compra-resumen">
+                <div class="resumen-grid">
+                    <!-- Resumen del pedido -->
+                    <div class="resumen-card">
+                        <div class="resumen-header">
+                            <h5><i class="fas fa-receipt"></i> Resumen del Pedido</h5>
+                        </div>
+                        <div class="resumen-content">
+                            <div class="resumen-item">
+                                <span class="resumen-label">Número de pedido:</span>
+                                <span class="resumen-value">#@ViewBag.PedidoId</span>
+                            </div>
+                            <div class="resumen-item">
+                                <span class="resumen-label">Fecha:</span>
+                                <span class="resumen-value">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+                            </div>
+                            <div class="resumen-item">
+                                <span class="resumen-label">Método de pago:</span>
+                                <span class="resumen-value">Tarjeta (Stripe)</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(ViewBag.SessionId))
+                            {
+                                <div class="resumen-item">
+                                    <span class="resumen-label">Referencia:</span>
+                                    <span class="resumen-value resumen-reference"
+                                          title="@ViewBag.SessionId"
+                                          onclick="alert('Referencia completa:\\n@ViewBag.SessionId')">
+                                        @ViewBag.SessionId.Substring(0, Math.Min(20, ViewBag.SessionId.Length))...
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos pasos -->
+            <div class="proximos-pasos">
+                <h3 class="pasos-title">
+                    <i class="fas fa-map-signs"></i> ¿Qué puedes hacer ahora?
+                </h3>
+                <div class="pasos-grid">
+
+                    <div class="paso-card" onclick="window.open('https://store.steampowered.com/', '_blank')">
+                        <div class="paso-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h4 class="paso-title">Jugar</h4>
+                        <p class="paso-text">Comienza tu aventura ahora mismo.</p>
+                    </div>
+
+                    <div class="paso-card" onclick="window.location.href='@Url.Action("Index","Home")'">
+                        <div class="paso-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h4 class="paso-title">Seguir comprando</h4>
+                        <p class="paso-text">Descubre más juegos en nuestra tienda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="compra-actions">
+                <div class="actions-grid">
+                    <a asp-controller="Usuario" asp-action="Perfil"
+                       class="btn-compra btn-compra-primary">
+                        <i class="fas fa-gamepad"></i> Ver mis videojuegos
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Index"
+                       class="btn-compra btn-compra-outline">
+                        <i class="fas fa-store"></i> Seguir comprando
+                    </a>
+
+                    <button type="button" class="btn-compra btn-compra-success"
+                            onclick="window.print()">
+                        <i class="fas fa-print"></i> Imprimir recibo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="compra-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h6><i class="fas fa-shield-alt"></i> Garantía</h6>
+                        <p>
+                            Todos nuestros videojuegos incluyen garantía de 14 días
+                            y soporte técnico gratuito.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animación de entrada para las tarjetas
+            const cards = document.querySelectorAll('.resumen-card, .paso-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                }, 100);
+            });
+
+            // Efecto hover en las tarjetas de pasos
+            const pasoCards = document.querySelectorAll('.paso-card');
+            pasoCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Confeti simple para compra exitosa
+            if (@((ViewBag.Exitoso ?? false).ToString().ToLower())) {
+                setTimeout(() => {
+                    createConfetti();
+                }, 1000);
+            }
+        });
+
+        function createConfetti() {
+            const colors = ['#298da8', '#28a745', '#ffc107', '#17a2b8', '#6f42c1'];
+            const container = document.querySelector('.compra-header');
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '0.8';
+
+                container.appendChild(confetti);
+
+                // Animación
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${container.clientHeight + 50}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+}

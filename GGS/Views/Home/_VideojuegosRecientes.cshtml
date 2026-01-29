@@ -1,0 +1,46 @@
+@{
+    var videojuegos = (List<ApplicationCore.Domain.EN.Videojuego>)ViewBag.Videojuegos ?? new List<ApplicationCore.Domain.EN.Videojuego>();
+}
+
+<section class="grid-videojuegos-publico">
+    @foreach (var videojuego in videojuegos)
+    {
+        <article class="videojuego-publico">
+            <a href="@Url.Action("Details", "Videojuego", new { id = videojuego.Id })" class="enlace-videojuego">
+                <section class="imagen-videojuego" aria-label="Imagen del videojuego">
+                    @if (videojuego.Imagen != null && videojuego.Imagen.Length > 0)
+                    {
+                        var imagenBase64 = Convert.ToBase64String(videojuego.Imagen);
+                        <img src="data:image/jpeg;base64,@imagenBase64" 
+                             alt="@videojuego.Name"
+                             loading="lazy">
+                    }
+                    else
+                    {
+                        <img src="~/img/no-image.png" 
+                             alt="Sin imagen"
+                             loading="lazy">
+                    }
+                </section>
+                
+                <section class="info-videojuego" aria-label="Información del videojuego">
+                    <h4>@videojuego.Name</h4>
+                    
+                    <section class="precio" aria-label="Precio del videojuego">
+                        @videojuego.Precio.ToString("C")
+                    </section>
+                    
+                    <section class="categoria" aria-label="Categoría del videojuego">
+                        <span class="icon-category" aria-label="Icono de categoría"></span>
+                        @(videojuego.Categoria?.Nombre ?? "Sin categoría")
+                    </section>
+                    
+                    <section class="disponibilidad" aria-label="Estado de disponibilidad">
+                        <span class="icon-check" aria-label="Icono de disponibilidad"></span>
+                        Disponible ahora
+                    </section>
+                </section>
+            </a>
+        </article>
+    }
+</section>

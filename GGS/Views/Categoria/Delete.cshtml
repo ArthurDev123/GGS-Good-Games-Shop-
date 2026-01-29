@@ -1,0 +1,63 @@
+﻿@model GGS.Models.CategoriaViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<h1>Eliminar Categoría</h1>
+
+<h3>¿Estás seguro de que quieres eliminar esta categoría?</h3>
+
+@if (Model.CantidadVideojuegos > 0)
+{
+    <div class="alert alert-warning">
+        <strong>Advertencia:</strong> Esta categoría tiene @Model.CantidadVideojuegos videojuego(s) asociado(s).
+        Si la eliminas, estos videojuegos quedarán sin categoría.
+
+        @if (Model.Videojuegos.Any())
+        {
+            <div class="mt-2">
+                <strong>Videojuegos afectados:</strong>
+                <ul class="mb-0">
+                    @foreach (var videojuego in Model.Videojuegos.Take(5))
+                    {
+                        <li>@videojuego.Name - @videojuego.Precio €</li>
+                    }
+                    @if (Model.Videojuegos.Count > 5)
+                    {
+                        <li>... y @(Model.Videojuegos.Count - 5) más</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+}
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class="col-sm-2">
+            Videojuegos Asociados
+        </dt>
+        <dd class="col-sm-10">
+            <span class="badge bg-secondary">@Model.CantidadVideojuegos</span>
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

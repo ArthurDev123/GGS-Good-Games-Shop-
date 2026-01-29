@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Pago Cancelado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h3 class="mb-0"><i class="fas fa-times-circle"></i> Pago Cancelado</h3>
+                </div>
+
+                <div class="card-body text-center">
+                    <div class="alert alert-info">
+                        <h4><i class="fas fa-info-circle"></i> @ViewBag.Message</h4>
+                        <p>El pago fue cancelado por el usuario en Stripe Checkout.</p>
+                        <p>Esto es normal durante las pruebas.</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> Intentar Nuevamente
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Ir al Inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

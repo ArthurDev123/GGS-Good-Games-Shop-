@@ -1,0 +1,132 @@
+﻿@model GGS.Models.ReporteViewModel
+
+@{
+    ViewData["Title"] = "Detalles del Reporte";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isAdmin = ViewBag.IsAdmin ?? false;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/reporte-details.css" />
+}
+
+<div class="details-container">
+    <div class="details-card">
+        <div class="card-header">
+            <h1 class="card-title">Información del Reporte #@Model.Id</h1>
+        </div>
+        <div class="card-body">
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-hash"></i> ID:
+                </div>
+                <div class="detail-value">@Model.Id</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-person-exclamation"></i> Usuario Reportado:
+                </div>
+                <div class="detail-value">@Model.UsuarioReportado</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-chat-left-text"></i> Motivo:
+                </div>
+                <div class="detail-value">@Model.Motivo</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-calendar-event"></i> Fecha:
+                </div>
+                <div class="detail-value">@Model.Fecha.ToString("dd/MM/yyyy HH:mm")</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-person"></i> Reportante:
+                </div>
+                <div class="detail-value">@Model.NombreUsuarioReportante</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-shield-check"></i> Moderadores Asignados:
+                </div>
+                <div class="detail-value">@Model.CantidadModeradoresAsignados</div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="bi bi-flag"></i> Estado:
+                </div>
+                <div class="detail-value">
+                    <span class="estado-badge-large @(Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? "sin-solucionar" : Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? "en-proceso" : Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? "resuelto" : "cerrado")">
+                        @(Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar ? "Sin Solucionar" : Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso ? "En Proceso" : Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto ? "Resuelto" : "Cerrado")
+                    </span>
+                </div>
+            </div>
+
+            @if (isAdmin)
+            {
+                <div class="estado-section-admin">
+                    <h3 class="estado-section-title">
+                        <i class="bi bi-gear"></i> Cambiar Estado del Reporte
+                    </h3>
+                    <form asp-action="CambiarEstado" method="post" class="estado-form">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.Id })" />
+                        
+                        <select name="nuevoEstado" class="estado-select-details">
+                            @if (Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.SinSolucionar)
+                            {
+                                <option value="SinSolucionar" selected>🔴 Sin Solucionar</option>
+                            }
+                            else
+                            {
+                                <option value="SinSolucionar">🔴 Sin Solucionar</option>
+                            }
+                            @if (Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.EnProceso)
+                            {
+                                <option value="EnProceso" selected>🟡 En Proceso</option>
+                            }
+                            else
+                            {
+                                <option value="EnProceso">🟡 En Proceso</option>
+                            }
+                            @if (Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Resuelto)
+                            {
+                                <option value="Resuelto" selected>🟢 Resuelto</option>
+                            }
+                            else
+                            {
+                                <option value="Resuelto">🟢 Resuelto</option>
+                            }
+                            @if (Model.Estado == ApplicationCore.Domain.Enums.EstadoReporte.Cerrado)
+                            {
+                                <option value="Cerrado" selected>⚫ Cerrado</option>
+                            }
+                            else
+                            {
+                                <option value="Cerrado">⚫ Cerrado</option>
+                            }
+                        </select>
+                        
+                        <button type="submit" class="btn-update-estado">
+                            <i class="bi bi-check-circle"></i> Actualizar Estado
+                        </button>
+                    </form>
+                    <p class="info-text">El estado del reporte se actualizará inmediatamente</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="actions-section">
+        <a asp-action="Index" class="btn-action-details btn-back-details">
+            <i class="bi bi-arrow-left"></i> Volver a la Lista
+        </a>
+    </div>
+</div>

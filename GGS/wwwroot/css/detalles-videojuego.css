@@ -1,0 +1,826 @@
+﻿/* ===================================
+   Estilos para la Página de Detalles del Videojuego
+   Compatible con la estética general del sitio
+   =================================== */
+
+/* Contenedor principal */
+.videojuego-detalles-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Encabezado de la página */
+.detalles-header {
+    margin-bottom: 2rem;
+}
+
+    .detalles-header h1 {
+        color: #298da8;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .detalles-header .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 0;
+    }
+
+.breadcrumb-item a {
+    color: #298da8;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    .breadcrumb-item a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+.breadcrumb-item.active {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Layout principal */
+.detalles-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 992px) {
+    .detalles-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Información del videojuego */
+.videojuego-info-card {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.videojuego-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .videojuego-header h3 {
+        color: #ffffff;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+/* Información detallada */
+.videojuego-details {
+    margin-bottom: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.detail-value {
+    color: #ffffff;
+    font-weight: 600;
+    text-align: right;
+}
+
+    .detail-value.price {
+        color: #298da8;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .detail-value.iva {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+        font-weight: normal;
+        margin-left: 0.5rem;
+    }
+
+/* Categoría */
+.category-badge {
+    background: rgba(41, 141, 168, 0.2);
+    color: #298da8;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid #298da8;
+    display: inline-block;
+}
+
+/* Imagen del videojuego */
+.videojuego-image-card {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+    margin-top: 1.5rem;
+}
+
+.image-container {
+    text-align: center;
+}
+
+.videojuego-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+    .videojuego-image:hover {
+        transform: scale(1.02);
+    }
+
+.image-placeholder {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #298da8 0%, #132d46 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+    .image-placeholder i {
+        font-size: 4rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+.image-placeholder-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Panel de compra */
+.compra-panel-card {
+    background: linear-gradient(135deg, rgb(26, 30, 41) 0%, rgb(19, 45, 70) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+    z-index:100000;
+}
+
+.compra-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .compra-header h4 {
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .compra-header h4 i {
+            color: #298da8;
+        }
+
+/* Resumen de precios */
+.price-summary {
+    margin-bottom: 2rem;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.price-amount {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.price-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-top: 2px solid rgba(41, 141, 168, 0.5);
+    margin-top: 1rem;
+}
+
+.total-label {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.total-amount {
+    color: #298da8;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Formulario de compra */
+.compra-form {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .form-group .form-control {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        background-color: rgba(19, 45, 70, 0.5);
+        border: 2px solid #132d46;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-group .form-control:focus {
+            outline: none;
+            border-color: #298da8;
+            background-color: rgba(19, 45, 70, 0.7);
+            box-shadow: 0 0 0 0.25rem rgba(41, 141, 168, 0.25);
+        }
+
+.form-check {
+    margin-bottom: 1.5rem;
+}
+
+.form-check-input {
+    background-color: rgba(19, 45, 70, 0.5);
+    border: 2px solid #132d46;
+    cursor: pointer;
+}
+
+    .form-check-input:checked {
+        background-color: #298da8;
+        border-color: #298da8;
+    }
+
+    .form-check-input:focus {
+        box-shadow: 0 0 0 0.25rem rgba(41, 141, 168, 0.25);
+    }
+
+.form-check-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.terms-link {
+    color: #298da8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+    .terms-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+/* Botón de compra */
+.btn-comprar {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(90deg, #298da8 0%, #132d46 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+    .btn-comprar:hover {
+        background: linear-gradient(90deg, #132d46 0%, #298da8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(41, 141, 168, 0.6);
+    }
+
+    .btn-comprar:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+.security-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+    .security-note i {
+        color: #298da8;
+    }
+
+/* Mensaje de login requerido */
+.login-required {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(19, 45, 70, 0.3);
+    border-radius: 12px;
+    border: 2px dashed rgba(41, 141, 168, 0.3);
+}
+
+.login-icon {
+    font-size: 3rem;
+    color: #298da8;
+    margin-bottom: 1rem;
+}
+
+.login-required h5 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.login-required p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.btn-login {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background: linear-gradient(90deg, #298da8 0%, #132d46 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.btn-login:hover {
+    background: linear-gradient(90deg, #132d46 0%, #298da8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(41, 141, 168, 0.6);
+    color: #ffffff;
+}
+
+.btn-login i {
+    margin-right: 0.5rem;
+}
+
+.register-link {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.register-link a {
+    color: #298da8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ===================================
+   Estilos para cuando el usuario ya tiene el juego
+   =================================== */
+
+.ya-adquirido {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(40, 167, 69, 0.1);
+    border-radius: 12px;
+    border: 2px solid rgba(40, 167, 69, 0.4);
+}
+
+.adquirido-icon {
+    font-size: 3rem;
+    color: #28a745;
+    margin-bottom: 1rem;
+    animation: checkPulse 2s ease-in-out infinite;
+}
+
+@keyframes checkPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.ya-adquirido h5 {
+    color: #28a745;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.ya-adquirido p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.jugar-card {
+    margin: 1.5rem auto 0;
+    max-width: 300px;
+    background: rgba(41, 141, 168, 0.1);
+    border: 2px solid rgba(41, 141, 168, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.jugar-card:hover {
+    background: rgba(41, 141, 168, 0.2);
+    border-color: #298da8;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(41, 141, 168, 0.4);
+}
+
+.jugar-card .paso-icon {
+    font-size: 3rem;
+    color: #298da8;
+    margin-bottom: 1rem;
+}
+
+.jugar-card .paso-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.jugar-card .paso-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    margin: 0;
+}
+}
+
+/* Información de seguridad */
+.security-info {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.security-header {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #298da8;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.security-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .security-list li {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 0.5rem;
+        padding-left: 1.5rem;
+        position: relative;
+        font-size: 0.9rem;
+    }
+
+        .security-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #298da8;
+            font-weight: 700;
+        }
+
+/* Botones de navegación */
+.navigation-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-navigation {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-back {
+    background: transparent;
+    color: #298da8;
+    border: 2px solid #298da8;
+}
+
+    .btn-back:hover {
+        background: #298da8;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+.btn-edit {
+    background: transparent;
+    color: #ffc107;
+    border: 2px solid #ffc107;
+}
+
+    .btn-edit:hover {
+        background: #ffc107;
+        color: #000000;
+        transform: translateY(-2px);
+    }
+
+/* Descripción y detalles */
+.description-section {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+}
+
+.description-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+    .description-header h5 {
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+.description-content {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+    .description-content strong {
+        color: #298da8;
+    }
+
+.description-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+}
+
+    .description-list li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+        .description-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #298da8;
+            font-weight: 700;
+        }
+
+/* Modal de términos */
+.modal-content {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.98) 0%, rgba(19, 45, 70, 0.98) 100%);
+    border: 2px solid #298da8;
+    color: #ffffff;
+}
+
+.modal-header {
+    border-bottom: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+.modal-title {
+    color: #298da8;
+    font-weight: 700;
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.modal-body h6 {
+    color: #298da8;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.modal-body p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    border-top: 2px solid rgba(41, 141, 168, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #298da8;
+    border: 2px solid #298da8;
+}
+
+    .btn-secondary:hover {
+        background: #298da8;
+        color: #ffffff;
+        border-color: #298da8;
+    }
+
+/* Alertas */
+.alert {
+    border-radius: 10px;
+    border: 2px solid;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+    .alert-warning strong {
+        color: #ffffff;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .videojuego-detalles-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .videojuego-info-card,
+    .compra-panel-card,
+    .description-section {
+        padding: 1.5rem;
+    }
+
+    .detalles-layout {
+        gap: 1.5rem;
+    }
+
+    .videojuego-header h3 {
+        font-size: 1.5rem;
+    }
+
+    .total-amount {
+        font-size: 1.8rem;
+    }
+
+    .btn-comprar {
+        padding: 0.875rem;
+        font-size: 1rem;
+    }
+
+    .navigation-buttons {
+        flex-direction: column;
+    }
+
+    .btn-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .videojuego-info-card,
+    .compra-panel-card,
+    .description-section {
+        padding: 1.25rem;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .detail-value {
+        text-align: left;
+    }
+
+    .price-row,
+    .price-total {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .price-amount,
+    .total-amount {
+        text-align: left;
+    }
+}
+
+@media (max-width: 375px) {
+    .videojuego-detalles-container {
+        padding: 1rem 0.5rem;
+    }
+
+    .detalles-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .videojuego-info-card,
+    .compra-panel-card,
+    .description-section {
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .btn-buy,
+    .btn-back {
+        padding: 0.625rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 0.85rem;
+    }
+
+    .price-amount,
+    .total-amount {
+        font-size: 1.25rem;
+    }
+}

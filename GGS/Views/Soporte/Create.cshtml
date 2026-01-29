@@ -1,0 +1,214 @@
+﻿@model GGS.Models.SoporteViewModel
+
+@{
+    ViewData["Title"] = "Crear Solicitud de Soporte";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Obtener soportes del usuario desde ViewBag
+    var soportesUsuario = ViewBag.SoportesUsuario as IList<SoporteViewModel> ?? new List<SoporteViewModel>();
+
+    // Calcular estadísticas
+    var sinSolucionar = soportesUsuario.Count(s => s.Estado == "SinSolucionar");
+    var solucionados = soportesUsuario.Count(s => s.Estado == "Solucionado");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/soporte.css" />
+}
+
+<div class="create-soporte-container">
+    <div class="create-soporte-header">
+        <h1>Solicitar Soporte</h1>
+        <p class="subtitle">Complete el formulario para crear una nueva solicitud de soporte técnico</p>
+    </div>
+
+    <div class="soporte-create-layout">
+        <!-- Formulario principal -->
+        <div class="soporte-form-container">
+            <div class="soporte-form-header">
+                <h4><i class="bi bi-headset"></i> Nueva Solicitud de Soporte</h4>
+            </div>
+
+            <form asp-action="Create" id="soporteForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="soporte-form-group">
+                    <label asp-for="Nombre">Título del Problema</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingrese un título descriptivo" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                    <small class="form-text">Ej: "Error al iniciar sesión", "Problema con el carrito de compras"</small>
+                </div>
+
+                <div class="soporte-form-group">
+                    <label asp-for="Descripcion">Descripción Detallada</label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="4" placeholder="Describa el problema en detalle..."></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    <small class="form-text">Máximo 500 caracteres. Incluya pasos para reproducir el problema.</small>
+                </div>
+
+                <!-- Campo Estado oculto - se asigna automáticamente como SinSolucionar -->
+                <input type="hidden" asp-for="Estado" value="SinSolucionar" />
+
+                <div class="soporte-form-actions">
+                    <a asp-action="Index" asp-controller="Home" class="btn-soporte-cancel">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn-soporte-submit">
+                        <i class="bi bi-send-fill"></i> Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Panel lateral -->
+        <div class="sidebar-column">
+            <div class="user-soportes-sidebar">
+                <div class="sidebar-header">
+                    <h5>
+                        <i class="bi bi-list-check"></i> Mis Solicitudes
+                        <span class="soportes-count">@soportesUsuario.Count</span>
+                    </h5>
+                </div>
+
+                <div class="soportes-list">
+                    @if (soportesUsuario.Any())
+                    {
+                        foreach (var soporte in soportesUsuario.Take(5))
+                        {
+                            <div class="soporte-item">
+                                <div class="soporte-item-header">
+                                    <h6 class="soporte-name">@soporte.Nombre</h6>
+                                </div>
+                                <p class="soporte-description">@soporte.Descripcion</p>
+                                <div class="soporte-footer">
+                                    <span class="soporte-status @(soporte.Estado == "SinSolucionar" ? "status-sinsolucionar" : "status-solucionado")">
+                                        @soporte.Estado
+                                    </span>
+                                    <a asp-action="Details" asp-route-id="@soporte.Id" class="soporte-link">
+                                        Ver detalles
+                                    </a>
+                                </div>
+                            </div>
+                        }
+
+                        @if (soportesUsuario.Count > 5)
+                        {
+                            <div class="text-center mt-3">
+                                <a asp-action="Index" class="btn-soporte-cancel" style="display: inline-block; padding: 0.5rem 1rem;">
+                                    Ver todas (@soportesUsuario.Count)
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="soportes-empty-state">
+                            <i class="bi bi-headset"></i>
+                            <p>No has creado ninguna solicitud de soporte aún.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="soporte-stats">
+                <div class="stats-header">
+                    <h5><i class="bi bi-bar-chart"></i> Estadísticas</h5>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item stat-sinsolucionar">
+                        <span class="stat-value">@sinSolucionar</span>
+                        <span class="stat-label">Sin Solucionar</span>
+                    </div>
+                    <div class="stat-item stat-solucionados">
+                        <span class="stat-value">@solucionados</span>
+                        <span class="stat-label">Solucionados</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del sistema -->
+            <div class="system-info">
+                <div class="system-info-header">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Información importante</span>
+                </div>
+                <div class="system-info-content">
+                    <ul>
+                        <li>Nuestro equipo revisará tu solicitud en 24-48 horas</li>
+                        <li>Proporciona información clara y detallada</li>
+                        <li>Revisa el estado de tus solicitudes aquí</li>
+                        <li>Puedes editar solicitudes pendientes si es necesario</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('soporteForm');
+            const descripcionTextarea = document.getElementById('Descripcion');
+
+            if (descripcionTextarea) {
+                // Contador de caracteres
+                const charCount = document.createElement('div');
+                charCount.className = 'form-text text-end mt-1';
+                charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+                charCount.style.fontSize = '0.85rem';
+                descripcionTextarea.parentNode.insertBefore(charCount, descripcionTextarea.nextSibling);
+
+                function updateCharCount() {
+                    const current = descripcionTextarea.value.length;
+                    const max = 500;
+                    charCount.textContent = `${current}/${max} caracteres`;
+
+                    if (current > max * 0.9) {
+                        charCount.style.color = '#ffc107';
+                    } else {
+                        charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+                    }
+                }
+
+                descripcionTextarea.addEventListener('input', updateCharCount);
+                updateCharCount(); // Inicializar
+            }
+
+            form.addEventListener('submit', function(e) {
+                const nombre = document.getElementById('Nombre').value;
+                const descripcion = document.getElementById('Descripcion').value;
+                const estado = document.getElementById('Estado').value;
+
+                if (!nombre || nombre.trim() === '') {
+                    e.preventDefault();
+                    alert('Debe ingresar un título para la solicitud de soporte.');
+                    return;
+                }
+
+                if (descripcion.length > 500) {
+                    e.preventDefault();
+                    alert('La descripción no puede tener más de 500 caracteres.');
+                    return;
+                }
+
+                if (descripcion.trim() === '') {
+                    e.preventDefault();
+                    alert('Debe proporcionar una descripción del problema.');
+                    return;
+                }
+
+                if (!estado) {
+                    e.preventDefault();
+                    alert('Debe seleccionar un estado inicial.');
+                    return;
+                }
+            });
+        });
+    </script>
+}

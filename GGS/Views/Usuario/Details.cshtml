@@ -1,0 +1,325 @@
+﻿@model GGS.Models.UsuarioViewModel
+@using ApplicationCore.Domain.EN
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+    
+    // Obtener el usuario actual con sus videojuegos e insignias
+    var usuarioId = Model.Id;
+    var videojuegos = ViewData["VideojuegosUsuario"] as IList<Videojuego> ?? new List<Videojuego>();
+    var tieneVideojuegos = videojuegos.Any();
+    var insignias = ViewData["InsigniasUsuario"] as IList<Insignia> ?? new List<Insignia>();
+    var tieneInsignias = insignias.Any();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/perfil.css" />
+}
+
+@Html.AntiForgeryToken()
+
+<main class="profile-layout">
+    <!-- Biblioteca de juegos (30% de ancho) -->
+    <div class="games-library">
+        <div class="games-library-header">
+            <h3>Mi Biblioteca</h3>
+            <p>Juegos en tu colección</p>
+        </div>
+        
+        <div class="games-library-content">
+            <!-- Estadísticas -->
+            <div class="games-stats">
+                <div class="stat-item">
+                    <span class="stat-number">@videojuegos.Count</span>
+                    <span class="stat-label">Juegos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">@insignias.Count</span>
+                    <span class="stat-label">Insignias</span>
+                </div>
+            </div>
+            
+            <!-- Lista de juegos -->
+            <div class="games-list">
+                @if (tieneVideojuegos)
+                {
+                    @foreach (var juego in videojuegos.Take(5))
+                    {
+                        <div class="game-card" onclick="location.href='@Url.Action("Details", "Videojuego", new { id = juego.Id })'">
+                            <div class="game-avatar">
+                                @if (juego.Imagen != null && juego.Imagen.Length > 0)
+                                {
+                                    var imagenBase64 = Convert.ToBase64String(juego.Imagen);
+                                    <img src="data:image/jpeg;base64,@imagenBase64"
+                                         alt="@juego.Name"
+                                         loading="lazy">
+                                }
+                                else
+                                {
+                                    <img src="~/img/no-image.png"
+                                         alt="Sin imagen"
+                                         loading="lazy">
+                                }
+                            </div>
+                            <div class="game-info">
+                                <div class="game-title">@(juego.Name ?? "Juego sin nombre")</div>
+       
+                            </div>
+                        </div>
+                    }
+                    
+                }
+                else
+                {
+                    <div class="no-games-message">
+                        <div class="icon">🎮</div>
+                        <h4>Tu biblioteca está vacía</h4>
+                        <p>Compra o añade juegos para comenzar tu colección</p>
+                        <a href="@Url.Action("Index", "Home")" class="btn-ver-todos" style="margin-top: 1rem;">
+                            Explorar Juegos
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Perfil del usuario (70% de ancho) -->
+    <div class="profile-main">
+        <div class="profile-card">
+           
+            
+            <article class="profile-details"
+                <h2>Mi Perfil</h2>
+                
+                <section class="profile-photo-area">
+                    <figure class="profile-avatar">
+                        @if (Model.Foto != null && Model.Foto.Length > 0)
+                        {
+                            var fotoBase64 = Convert.ToBase64String(Model.Foto);
+                            <img src="data:image/jpeg;base64,@fotoBase64" alt="Foto de perfil" id="foto-perfil" />
+                        }
+                        else
+                        {
+                            <div class="profile-avatar-placeholder" id="foto-perfil"></div>
+                        }
+                    </figure>
+                    <input type="file" id="input-foto" accept="image/*" style="display: none;" />
+                    <a href="#" class="change-photo-link" id="btn-cambiar-foto">Cambiar foto</a>
+                    <div id="mensaje-foto" style="display: none; margin-top: 0.5rem; font-size: 0.875rem;"></div>
+                </section>
+                
+                <section class="user-info-group">
+                    <h4>@Model.NombreUsuario</h4>
+                    <p>Correo Electrónico: @Model.Correo</p>
+                    <p>Apodo: @Model.Apodo</p>
+                    <p>Teléfono: @Model.Telefono</p>
+                    <p>
+                        <strong class="text-info">Juegos en biblioteca: @videojuegos.Count</strong>
+                    </p>
+                </section>
+
+                <!-- Sección de Insignias -->
+                <section class="insignias-section">
+                    <h3>Mis Insignias</h3>
+                    @if (tieneInsignias)
+                    {
+                        <div class="insignias-grid">
+                            @foreach (var insignia in insignias)
+                            {
+                                // Mapear insignia a su desafío correspondiente
+                                var nombreDesafio = "";
+                                var descripcionDesafio = "";
+                                
+                                if (insignia.RutaDelImg?.Contains("Juegos_comprados") == true)
+                                {
+                                    nombreDesafio = "Juegos comprados";
+                                    descripcionDesafio = "Has completado el desafío de comprar 3 videojuegos. ¡Felicidades por expandir tu colección!";
+                                }
+                                else if (insignia.RutaDelImg?.Contains("Amos_los_videojuegos") == true)
+                                {
+                                    nombreDesafio = "Amo los videojuegos";
+                                    descripcionDesafio = "Has acumulado 15 horas de juego. ¡Eres un verdadero gamer!";
+                                }
+                                else if (insignia.RutaDelImg?.Contains("insignia_perfil") == true)
+                                {
+                                    nombreDesafio = "Insignia de Perfil";
+                                    descripcionDesafio = "Insignia especial de perfil";
+                                }
+                                else if (insignia.RutaDelImg?.Contains("insignia_marco") == true)
+                                {
+                                    nombreDesafio = "Insignia de Marco";
+                                    descripcionDesafio = "Insignia especial de marco";
+                                }
+                                else if (insignia.RutaDelImg?.Contains("insignia_fondo") == true)
+                                {
+                                    nombreDesafio = "Insignia de Fondo";
+                                    descripcionDesafio = "Insignia especial de fondo";
+                                }
+                                else
+                                {
+                                    nombreDesafio = insignia.Perfil.ToString();
+                                    descripcionDesafio = "Insignia conseguida";
+                                }
+                                
+                                <div class="insignia-card" title="@descripcionDesafio">
+                                    @if (!string.IsNullOrEmpty(insignia.RutaDelImg))
+                                    {
+                                        <img src="@insignia.RutaDelImg" alt="Insignia @nombreDesafio" class="insignia-img" />
+                                    }
+                                    else
+                                    {
+                                        <div class="insignia-placeholder">
+                                            <span>🏆</span>
+                                        </div>
+                                    }
+                                    <span class="insignia-label">@nombreDesafio</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="no-insignias-message">
+                            <p>Aún no has ganado ninguna insignia. ¡Completa desafíos para obtenerlas!</p>
+                            <a href="@Url.Action("MisDesafios", "Desafio")" class="btn-ver-desafios">Ver Desafíos</a>
+                        </div>
+                    }
+                </section>
+                
+                <footer class="profile-actions">
+                    <a href="@Url.Action("Create","Videojuego")" class="btn-action-publicar">Publicar Juego</a>
+                    <a href="@Url.Action("Logout", "Usuario")" class="btn-action-logout">Cerrar Sesión</a>
+                </footer>
+            </article>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Funcionalidad adicional para la biblioteca de juegos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efecto hover en tarjetas de juego
+            const gameCards = document.querySelectorAll('.game-card');
+            gameCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Contador de horas jugadas (simulado)
+            const hoursStat = document.querySelector('.stat-item:nth-child(3) .stat-number');
+            if (hoursStat && hoursStat.textContent === '0') {
+                // Simular horas jugadas basadas en número de juegos
+                const gameCount = @videojuegos.Count;
+                const simulatedHours = gameCount * 15; // 15 horas promedio por juego
+                if (simulatedHours > 0) {
+                    setTimeout(() => {
+                        hoursStat.textContent = simulatedHours;
+                    }, 1000);
+                }
+            }
+
+            // Funcionalidad para cambiar foto
+            const btnCambiarFoto = document.getElementById('btn-cambiar-foto');
+            const inputFoto = document.getElementById('input-foto');
+            const mensajeFoto = document.getElementById('mensaje-foto');
+            const fotoPerfil = document.getElementById('foto-perfil');
+
+            btnCambiarFoto.addEventListener('click', function(e) {
+                e.preventDefault();
+                inputFoto.click();
+            });
+
+            inputFoto.addEventListener('change', async function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // Validar tipo de archivo
+                const extensionesPermitidas = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!extensionesPermitidas.includes(file.type)) {
+                    mostrarMensaje('Solo se permiten archivos de imagen (jpg, jpeg, png, gif)', 'error');
+                    return;
+                }
+
+                // Validar tamaño (máximo 50MB)
+                if (file.size > 50 * 1024 * 1024) {
+                    mostrarMensaje('La imagen no puede superar los 50MB', 'error');
+                    return;
+                }
+
+                // Mostrar vista previa inmediata
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (fotoPerfil.tagName === 'IMG') {
+                        fotoPerfil.src = e.target.result;
+                    } else {
+                        // Reemplazar el placeholder con una imagen
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.alt = 'Foto de perfil';
+                        img.id = 'foto-perfil';
+                        fotoPerfil.parentNode.replaceChild(img, fotoPerfil);
+                    }
+                };
+                reader.readAsDataURL(file);
+
+                // Subir la foto al servidor
+                const formData = new FormData();
+                formData.append('foto', file);
+
+                try {
+                    mostrarMensaje('Subiendo foto...', 'info');
+                    
+                    const response = await fetch('@Url.Action("CambiarFoto", "Usuario")', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                        }
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        mostrarMensaje(result.message, 'success');
+                        // La vista previa ya se mostró, no es necesario actualizarla de nuevo
+                    } else {
+                        mostrarMensaje(result.message, 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    mostrarMensaje('Error al subir la foto. Por favor, intenta de nuevo.', 'error');
+                }
+            });
+
+            function mostrarMensaje(texto, tipo) {
+                mensajeFoto.textContent = texto;
+                mensajeFoto.style.display = 'block';
+                
+                // Aplicar estilos según el tipo
+                if (tipo === 'success') {
+                    mensajeFoto.style.color = '#10b981';
+                } else if (tipo === 'error') {
+                    mensajeFoto.style.color = '#ef4444';
+                } else {
+                    mensajeFoto.style.color = '#298da8';
+                }
+
+                // Ocultar mensaje después de 5 segundos (excepto si es info)
+                if (tipo !== 'info') {
+                    setTimeout(() => {
+                        mensajeFoto.style.display = 'none';
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+}

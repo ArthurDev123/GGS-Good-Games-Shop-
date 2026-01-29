@@ -1,0 +1,141 @@
+﻿@model IEnumerable<GGS.Models.SoporteViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isAdmin = ViewBag.IsAdmin ?? false;
+    var pageTitle = ViewBag.PageTitle ?? "Soporte";
+}
+
+@section Styles {
+    @if (isAdmin)
+    {
+        <link rel="stylesheet" href="~/css/soporte-admin.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/css/soporte.css" />
+    }
+}
+
+<div class="@(isAdmin ? "admin-soporte-container" : "create-soporte-container")">
+    <div class="@(isAdmin ? "admin-soporte-header" : "create-soporte-header")">
+        <h2>@pageTitle</h2>
+    </div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!isAdmin)
+{
+    <p>
+        <a asp-action="Create" class="btn-soporte-submit" style="display: inline-block; text-align: center;">
+            <i class="bi bi-plus-circle"></i> Crear nueva solicitud
+        </a>
+    </p>
+}
+
+<div class="soporte-table-container">
+    <table class="table-soporte">
+        <thead>
+            <tr>
+                <th class="col-id">ID</th>
+                @if (isAdmin)
+                {
+                    <th class="col-usuario">Usuario</th>
+                }
+                <th class="col-titulo">Título</th>
+                <th class="col-descripcion">Descripción</th>
+                <th class="col-estado">Estado</th>
+                <th class="col-acciones">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td class="col-id">@Html.DisplayFor(modelItem => item.Id)</td>
+            @if (isAdmin)
+            {
+                <td class="col-usuario">@(item.UsuarioNombre ?? "N/A")</td>
+            }
+            <td class="col-titulo">@Html.DisplayFor(modelItem => item.Nombre)</td>
+            <td class="col-descripcion">
+                <div class="descripcion-text" title="@item.Descripcion">
+                    @{
+                        var descripcionCorta = item.Descripcion.Length > 50 
+                            ? item.Descripcion.Substring(0, 50) + "..." 
+                            : item.Descripcion;
+                    }
+                    @descripcionCorta
+                </div>
+            </td>
+            <td class="col-estado">
+                @if (isAdmin)
+                {
+                    <form asp-action="CambiarEstado" method="post" class="cambiar-estado-form">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <select name="nuevoEstado" class="estado-select" onchange="this.form.submit()">
+                            <option value="SinSolucionar" selected="@(item.Estado == "SinSolucionar")">Sin Solucionar</option>
+                            <option value="EnProceso" selected="@(item.Estado == "EnProceso")">En Proceso</option>
+                            <option value="Resuelto" selected="@(item.Estado == "Resuelto")">Resuelto</option>
+                            <option value="Cerrado" selected="@(item.Estado == "Cerrado")">Cerrado</option>
+                        </select>
+                    </form>
+                }
+                else
+                {
+                    <span class="estado-badge estado-@item.Estado.ToLower()">
+                        @switch(item.Estado)
+                        {
+                            case "SinSolucionar":
+                                <text>Sin Solucionar</text>
+                                break;
+                            case "EnProceso":
+                                <text>En Proceso</text>
+                                break;
+                            case "Resuelto":
+                                <text>Resuelto</text>
+                                break;
+                            case "Cerrado":
+                                <text>Cerrado</text>
+                                break;
+                            default:
+                                @item.Estado
+                                break;
+                        }
+                    </span>
+                }
+            </td>
+            <td class="col-acciones">
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action btn-view" title="Ver detalles">
+                    <i class="bi bi-eye"></i> Ver
+                </a>
+                @if (!isAdmin)
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit" title="Editar">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete" title="Eliminar">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+    </table>
+</div>
+</div>

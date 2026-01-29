@@ -1,0 +1,306 @@
+﻿@model GGS.Models.VideojuegoViewModel
+@{
+    ViewData["Title"] = "Detalles del Videojuego";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/detalles-videojuego.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+}
+
+<div class="videojuego-detalles-container">
+    <!-- Encabezado con breadcrumb -->
+    <div class="detalles-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+            </ol>
+        </nav>
+        <h1>@Model.Name</h1>
+    </div>
+
+    <div class="detalles-layout">
+        <!-- Columna izquierda: Información del videojuego -->
+        <div class="left-column">
+            <!-- Información principal -->
+            <div class="videojuego-info-card">
+                <div class="videojuego-header">
+                    <h3>Detalles del Videojuego</h3>
+                </div>
+
+                <div class="videojuego-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Nombre:</span>
+                        <span class="detail-value">@Model.Name</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Precio:</span>
+                        <div class="detail-value">
+                            <span class="price">@Model.Precio.ToString("C")</span>
+                            <span class="iva">IVA incluido</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Categoría:</span>
+                        <span class="category-badge">@Model.CategoriaNombre</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imagen del videojuego -->
+            <div class="videojuego-image-card">
+                <div class="image-container">
+                    @if (!string.IsNullOrEmpty(Model.ImagenBase64))
+                    {
+                        <img src="data:image/jpeg;base64,@Model.ImagenBase64"
+                             alt="@Model.Name"
+                             class="videojuego-image" />
+                    }
+                    else
+                    {
+                        <div class="image-placeholder">
+                            <i class="bi bi-controller"></i>
+                        </div>
+                        <p class="image-placeholder-text">Sin imagen disponible</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Panel de compra -->
+        <div class="right-column">
+            <!-- Panel de compra -->
+            <div class="compra-panel-card">
+                <div class="compra-header">
+                    <h4><i class="bi bi-cart-check"></i> Comprar Videojuego</h4>
+                </div>
+
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span class="price-label">Precio del videojuego:</span>
+                        <span class="price-amount">@Model.Precio.ToString("C")</span>
+                    </div>
+                    <div class="price-total">
+                        <span class="total-label">Total a pagar:</span>
+                        <span class="total-amount">@Model.Precio.ToString("C")</span>
+                    </div>
+                </div>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (ViewData["UsuarioTieneJuego"] as bool? == true)
+                    {
+                        <!-- BOTÓN DE JUGAR (El usuario ya tiene el juego) -->
+                        <div class="ya-adquirido">
+                            <div class="adquirido-icon">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                            <h5>Ya tienes este juego</h5>
+                            <p>Este videojuego ya está en tu biblioteca.</p>
+                            
+                            <div class="paso-card jugar-card" onclick="window.open('https://store.steampowered.com/', '_blank')">
+                                <div class="paso-icon">
+                                    <i class="fas fa-gamepad"></i>
+                                </div>
+                                <h4 class="paso-title">Jugar</h4>
+                                <p class="paso-text">Comienza tu aventura ahora mismo.</p>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- FORMULARIO DE COMPRA (Solo para usuarios autenticados que no tienen el juego) -->
+                        <form method="post" asp-controller="Compra" asp-action="Comprar" class="compra-form">
+                            <input type="hidden" name="videojuegoId" value="@Model.Id" />
+                            <input type="hidden" name="precio" value="@Model.Precio" />
+                            <input type="hidden" name="nombre" value="@Model.Name" />
+
+                            <div class="form-group">
+                                <label for="email">Email para el recibo:</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                       value="@(ViewData["UserEmail"] ?? "")" 
+                                       pattern="[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                       title="Ingresa un email válido (ejemplo: usuario@@dominio.com)"
+                                       required />
+                                <small class="form-text">Te enviaremos el recibo de compra a este email.</small>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="terminos" required checked>
+                                <label class="form-check-label" for="terminos">
+                                    Acepto los <a href="#" class="terms-link" data-bs-toggle="modal" data-bs-target="#terminosModal">términos y condiciones</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn-comprar">
+                                <i class="bi bi-credit-card"></i> Comprar con Stripe
+                            </button>
+
+                            <p class="security-note">
+                                <i class="bi bi-shield-lock"></i> Pago 100% seguro con Stripe
+                            </p>
+                        </form>
+                    }
+                }
+                else
+                {
+                    <!-- Mensaje para usuarios no autenticados -->
+                    <div class="login-required">
+                        <div class="login-icon">
+                            <i class="bi bi-lock"></i>
+                        </div>
+                        <h5>Inicia sesión para comprar</h5>
+                        <p>Debes tener una cuenta para realizar compras en nuestra tienda.</p>
+                        <a asp-controller="Usuario" asp-action="Login" asp-route-returnUrl="@($"/Videojuego/Details/{Model.Id}")" class="btn-login">
+                            <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                        </a>
+                        <p class="register-link">
+                            ¿No tienes cuenta? <a asp-controller="Usuario" asp-action="Create">Regístrate aquí</a>
+                        </p>
+                    </div>
+                }
+            </div>
+
+            <!-- Información de pago seguro (Solo si el usuario no tiene el juego) -->
+            @if (ViewData["UsuarioTieneJuego"] as bool? != true)
+            {
+                <div class="security-info">
+                    <div class="security-header">
+                        <i class="bi bi-shield-check"></i> Pago seguro garantizado
+                    </div>
+                    <ul class="security-list">
+                        <li>Protección contra fraudes</li>
+                        <li>Datos encriptados SSL</li>
+                        <li>Reembolso de 14 días</li>
+                        <li>Sin almacenar datos de tarjeta</li>
+                    </ul>
+                </div>
+            }
+
+            <!-- Botones de navegación -->
+            <div class="navigation-buttons">
+                <a asp-controller="Home" asp-action="Index" class="btn-navigation btn-back">
+                    <i class="bi bi-arrow-left"></i> Volver al inicio
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-navigation btn-edit">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Descripción y detalles -->
+    <div class="description-section">
+        <div class="description-header">
+            <h5>Descripción y detalles</h5>
+        </div>
+        <div class="description-content">
+            <p>¡Adquiere <strong>@Model.Name</strong> y disfruta de horas de entretenimiento!</p>
+            <p>Este videojuego incluye:</p>
+            <ul class="description-list">
+                <li>Acceso inmediato después de la compra</li>
+                <li>Actualizaciones gratuitas</li>
+                <li>Soporte técnico 24/7</li>
+                <li>Comunidad de jugadores activa</li>
+                <li>Logros y trofeos desbloqueables</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de términos y condiciones -->
+<div class="modal fade" id="terminosModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Términos y Condiciones</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Condiciones de compra</h6>
+                <p>1. Al comprar este videojuego, obtienes una licencia de uso personal.</p>
+                <p>2. El videojuego se entregará digitalmente inmediatamente después del pago.</p>
+                <p>3. Tienes derecho a reembolso dentro de los primeros 14 días si el producto no funciona correctamente.</p>
+                <p>4. El videojuego es para uso personal, no comercial.</p>
+                <p>5. Nos reservamos el derecho de actualizar los términos y condiciones.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script para validar términos -->
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Validar términos antes de enviar el formulario
+            const form = document.querySelector('.compra-form');
+            const terminosCheckbox = document.getElementById('terminos');
+            const termsLink = document.querySelector('.terms-link');
+            const emailInput = document.getElementById('email');
+
+            // Remover validación visual inicial del email
+            if (emailInput) {
+                emailInput.addEventListener('input', function() {
+                    // Remover clases de validación de Bootstrap mientras escribe
+                    this.classList.remove('is-invalid', 'is-valid');
+                });
+                
+                // Solo validar cuando pierde el foco
+                emailInput.addEventListener('blur', function() {
+                    var emailPattern = /^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                    if (this.value && !emailPattern.test(this.value)) {
+                        this.classList.add('is-invalid');
+                        this.setCustomValidity('Por favor, ingresa un email válido con dominio completo (ej: usuario@@dominio.com)');
+                    } else {
+                        this.classList.remove('is-invalid');
+                        this.setCustomValidity('');
+                    }
+                });
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    // Validar email
+                    var emailPattern = /^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                    if (emailInput && !emailPattern.test(emailInput.value)) {
+                        e.preventDefault();
+                        emailInput.classList.add('is-invalid');
+                        alert('Por favor, ingresa un email válido con dominio completo (ejemplo: usuario@@dominio.com)');
+                        emailInput.focus();
+                        return false;
+                    }
+
+                    // Validar términos
+                    if (!terminosCheckbox.checked) {
+                        e.preventDefault();
+                        alert('Debes aceptar los términos y condiciones para continuar.');
+
+                        // Mostrar modal de términos
+                        const modal = new bootstrap.Modal(document.getElementById('terminosModal'));
+                        modal.show();
+                        return false;
+                    }
+                });
+            }
+
+            // Mostrar modal de términos al hacer clic en el enlace
+            if (termsLink) {
+                termsLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const modal = new bootstrap.Modal(document.getElementById('terminosModal'));
+                    modal.show();
+                });
+            }
+        });
+    </script>
+}

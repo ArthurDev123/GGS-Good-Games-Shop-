@@ -1,0 +1,70 @@
+@model IEnumerable<GGS.Models.DesafioViewModel>
+
+@{
+    ViewData["Title"] = "Desafios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var purchasedCount = Convert.ToInt32(ViewBag.PurchasedCount ?? 0);
+    var requiredPurchased = Convert.ToInt32(ViewBag.RequiredForPurchasedBadge ?? 3);
+    var playHours = Convert.ToDouble(ViewBag.PlayHours ?? 0.0);
+    var requiredPlayHours = Convert.ToDouble(ViewBag.RequiredPlayHours ?? 15.0);
+
+    int purchasedPercent = requiredPurchased == 0 ? 100 : (int)System.Math.Min(100, (purchasedCount * 100.0) / requiredPurchased);
+    int playHoursPercent = requiredPlayHours == 0 ? 100 : (int)System.Math.Min(100, (playHours * 100.0) / requiredPlayHours);
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/desafios.css" />
+}
+<main class="container py-4">
+    <h1>Desafíos</h1>
+
+    <section class="desafio-card my-3">
+        <h3>Juegos comprados</h3>
+        <p>Compra <strong>@requiredPurchased</strong> juegos para obtener la insignia.</p>
+
+        <div class="progress" style="height:1.25rem;">
+            <div class="progress-bar" role="progressbar" style="width:@(purchasedPercent)%;">
+                @purchasedPercent%
+            </div>
+        </div>
+
+        <p class="mt-2">
+            @purchasedCount de @requiredPurchased juegos comprados
+            @if (purchasedCount >= requiredPurchased)
+            {
+                <span class="badge bg-success ms-2">Insignia obtenida</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary ms-2">Insignia pendiente</span>
+            }
+        </p>
+    </section>
+
+    <section class="desafio-card my-3">
+        <h3>Amo los videojuegos</h3>
+        <p>Juega <strong>@requiredPlayHours</strong> horas para completar este desafio.</p>
+
+        <div class="progress" style="height:1.25rem;">
+            <div class="progress-bar bg-info" role="progressbar" style="width:@(playHoursPercent)%;">
+                @playHoursPercent%
+            </div>
+        </div>
+
+        <p class="mt-2">
+            @playHours.ToString("0.##") de @requiredPlayHours horas jugadas
+            @if (playHours >= requiredPlayHours)
+            {
+                <span class="badge bg-success ms-2">Insignia obtenida</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary ms-2">Insignia pendiente</span>
+            }
+        </p>
+    </section>
+
+    <div class="mt-4">
+        <a asp-controller="Usuario" asp-action="Perfil" class="btn btn-primary">Ver Perfil</a>
+    </div>
+</main>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="ApplicationCore" namespace="ApplicationCore.Domain.EN">
+  <class name="Soporte" table="Soporte">
+    <id name="Id" column="Id" type="long">
+      <generator class="hilo">
+        <param name="table">NHibernateUniqueKey</param>
+        <param name="column">NextHigh</param>
+        <param name="max_lo">100</param>
+      </generator>
+    </id>
+    <property name="Nombre" column="Nombre" type="string" not-null="true" />
+    <property name="Descripcion" column="Descripcion" type="string" not-null="true" />
+    <property name="Estado" column="Estado" type="ApplicationCore.Domain.Enums.EstadoSoporte, ApplicationCore" not-null="true" />
+    
+    <many-to-one name="Usuario" class="Usuario" column="UsuarioId" />
+    
+    <set name="Moderadores" table="ModeradorSoporte" inverse="true" lazy="true">
+      <key column="SoporteId" />
+      <many-to-many class="Moderador" column="ModeradorId" />
+    </set>
+  </class>
+</hibernate-mapping>

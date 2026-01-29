@@ -1,0 +1,324 @@
+/* ===================================
+   Estilos para la página de Desafíos
+   Compatible con Bootstrap 5
+   ==================================== */
+
+/* Layout principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container h1 {
+    color: #298da8;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Card de desafío */
+.desafio-card {
+    background: linear-gradient(135deg, rgba(26, 30, 41, 0.95) 0%, rgba(19, 45, 70, 0.95) 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(41, 141, 168, 0.4);
+    border: 2px solid #298da8;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.desafio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(41, 141, 168, 0.6);
+}
+
+.desafio-card h3 {
+    color: #298da8;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.desafio-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+.desafio-card strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Barra de progreso */
+.progress {
+    height: 1.25rem;
+    background-color: rgba(19, 45, 70, 0.7);
+    border-radius: 10px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #298da8 0%, #1a6d85 100%);
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.6s ease;
+    box-shadow: 0 2px 10px rgba(41, 141, 168, 0.5);
+}
+
+.progress-bar.bg-info {
+    background: linear-gradient(90deg, #17a2b8 0%, #138496 100%);
+}
+
+/* Badges de estado */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.bg-success {
+    background: linear-gradient(90deg, #28a745 0%, #218838 100%) !important;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(90deg, #6c757d 0%, #5a6268 100%) !important;
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.4);
+}
+
+/* Texto de progreso */
+.desafio-card > p.mt-2 {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+/* Botones */
+.btn-primary {
+    background: linear-gradient(90deg, #298da8 0%, #1a6d85 100%);
+    border: none;
+    padding: 0.875rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(41, 141, 168, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #1a6d85 0%, #298da8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(41, 141, 168, 0.6);
+    color: white;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Estilos específicos para diferentes tipos de progreso */
+.desafio-card:nth-child(odd) {
+    border-left: 5px solid #298da8;
+}
+
+.desafio-card:nth-child(even) {
+    border-right: 5px solid #17a2b8;
+}
+
+/* Animación de progreso */
+@keyframes progressAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.progress-bar {
+    background-size: 200% 200%;
+    animation: progressAnimation 3s ease infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .desafio-card {
+        padding: 1.5rem;
+    }
+
+    .desafio-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .desafio-card p {
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        padding: 0.75rem 2rem;
+        font-size: 0.95rem;
+    }
+
+    .container h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 1rem 0.5rem;
+    }
+
+    .desafio-card {
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .desafio-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .desafio-card p {
+        font-size: 0.95rem;
+    }
+
+    .progress {
+        height: 1rem;
+    }
+
+    .badge {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 0.875rem 1.5rem;
+    }
+}
+
+/* Efecto de brillo en badge completado */
+.badge.bg-success {
+    position: relative;
+    overflow: hidden;
+}
+
+.badge.bg-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.badge.bg-success:hover::before {
+    left: 100%;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    .container h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .desafio-card {
+        padding: 1.5rem;
+    }
+
+    .desafio-card h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .container h1 {
+        font-size: 1.75rem;
+        letter-spacing: 1px;
+    }
+
+    .desafio-card {
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .desafio-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .desafio-card p {
+        font-size: 1rem;
+    }
+
+    .progress {
+        height: 1.5rem;
+    }
+
+    .badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-primary {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container h1 {
+        font-size: 1.5rem;
+    }
+
+    .desafio-card {
+        padding: 1rem;
+        border-radius: 10px;
+    }
+
+    .desafio-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .desafio-card p {
+        font-size: 0.95rem;
+    }
+
+    .progress {
+        height: 1.25rem;
+    }
+
+    .badge {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
